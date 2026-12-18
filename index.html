@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoboTwin 2.0-ViewRange: Benchmark and Leaderboard</title>
+  <meta name="description" content="RoboTwin 2.0-ViewRange evaluates closed-loop bimanual manipulation policies under large camera viewpoint shifts. Evaluation engine, leaderboard, camera protocol, dataset and submission guide.">
+  <meta name="theme-color" content="#0d1526">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RoboTwin 2.0-ViewRange">
+  <meta property="og:description" content="Closed-loop evaluation of VLA and world-action models under large camera viewpoint shifts, with a high-throughput evaluation engine.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1526'/%3E%3Cpath d='M6 22a11 11 0 0 1 20 0' fill='none' stroke='%233f8fd8' stroke-width='4'/%3E%3Ccircle cx='16' cy='22' r='3' fill='%23e39d34'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a class="brand" href="#top">RoboTwin 2.0-ViewRange</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      <div class="nav-menu" id="nav-menu">
+        <nav class="nav-links" aria-label="Page sections">
+          <a href="#overview">Overview</a>
+          <a href="#acceleration">Acceleration</a>
+          <a href="#leaderboard">Leaderboard</a>
+          <a href="#visuals">Visuals</a>
+          <a href="#protocol">Protocol</a>
+          <a href="#dataset">Dataset</a>
+          <a href="#submit">Submit</a>
+        </nav>
+        <div class="nav-ext">
+          <a href="https://github.com/Bingqi-Huang/RoboTwin-2.0-ViewRange" target="_blank" rel="noopener" aria-label="GitHub repository" title="GitHub repository">
+            <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          </a>
+          <a href="https://huggingface.co/datasets/Bingqiii/RoboTwin-2.0-ViewRange" target="_blank" rel="noopener" aria-label="HuggingFace dataset" title="HuggingFace dataset">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="11" r="8.6"/><path d="M8.2 12.6c.8 2.2 2.1 3.2 3.8 3.2s3-1 3.8-3.2z" fill="currentColor"/><path d="M8.6 8.4v.9M15.4 8.4v.9"/><path d="M3.6 17.4c1.2 2.6 2.8 3.8 5 3.8M20.4 17.4c-1.2 2.6-2.8 3.8-5 3.8"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <p class="pill">OPEN BENCHMARK • BIMANUAL MANIPULATION • MIT LICENSE</p>
+      <h1 id="hero-title">RoboTwin <span class="nowrap">2.0-ViewRange</span></h1>
+      <p class="hero-sub">Closed-loop evaluation of VLA and world-action models under large camera viewpoint shifts.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#leaderboard">Explore Leaderboard</a>
+        <a class="btn btn-ghost" href="#acceleration">Evaluation Engine</a>
+        <a class="btn btn-ghost" href="https://github.com/Bingqi-Huang/RoboTwin-2.0-ViewRange" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="btn btn-ghost" href="https://huggingface.co/datasets/Bingqiii/RoboTwin-2.0-ViewRange" target="_blank" rel="noopener">HuggingFace Dataset (43 GB)</a>
+      </div>
+      <ul class="stats" aria-label="Benchmark highlights">
+        <li><b data-bind="full.tasks">50</b> Tasks</li>
+        <li><b data-bind="full.episodes">15,000</b> Full / <b data-bind="compact.episodes">600</b> Compact Eps</li>
+        <li><a href="#leaderboard"><b data-bind="models.count">24</b> Evaluated Models</a></li>
+        <li class="stat-hot"><a href="#acceleration"><b data-bind="accel.speedup">4.59x</b> Eval Speedup (<span data-bind="accel.per_gpu">~387-425</span> eps/h/GPU)</a></li>
+      </ul>
+      <p class="stats-more"><span data-bind="groups.count">6</span> paired camera groups, <span data-bind="axes.count">4</span> perturbation axes, 2,500 multi-view demonstrations</p>
+    </div>
+  </section>
+
+  <main id="main">
+
+    <!-- ============ Overview ============ -->
+    <section class="section" id="overview" aria-labelledby="h-overview">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="h-overview">Overview</h2>
+          <p>ViewRange moves the head camera along four axes and fixes which cameras a policy may see in training. Every model is then scored on the same scenes from familiar, held-out and new viewpoints.</p>
+        </div>
+        <div class="cards cards-3">
+          <article class="card">
+            <h3>The official range is narrow</h3>
+            <p>Official RoboTwin 2.0-Plus <em>Camera Viewpoints</em> keeps the head camera close to its nominal pose, so large shifts go untested.</p>
+            <ul class="facts">
+              <li>Distance factor <b data-bind="official.distance">[0.85, 1.0]</b></li>
+              <li>Orientation change up to <b data-bind="official.rotation">5°</b>, no orbit around the table</li>
+              <li>Distance pivot at <b data-bind="official.pivot">z = 0.37 m</b>, below the tabletop</li>
+              <li>Camera mount visible in the image</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>ViewRange goes much further</h3>
+            <p>Four independent axes, each split into a training range, a held-out interval inside it, and three bands of new cameras beyond it.</p>
+            <ul class="facts">
+              <li>Distance up to <b data-bind="vr.distance">2.00×</b></li>
+              <li>Azimuth up to <b data-bind="vr.azimuth">±75°</b>, elevation up to <b data-bind="vr.elevation">+30°</b></li>
+              <li>Simultaneous yaw, pitch and roll up to <b data-bind="vr.rotation">±10°</b></li>
+              <li>Tabletop pivot at <b data-bind="vr.pivot">z = 0.74 m</b>, mount hidden</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Two official tiers</h3>
+            <p>Both tiers use frozen manifests with fixed seeds, instructions and camera poses. Comparisons between groups and between models are paired.</p>
+            <ul class="facts">
+              <li><b>Full:</b> <span data-bind="full.formula">50 × 50 × 6 = 15,000 episodes</span></li>
+              <li><b>Compact:</b> <span data-bind="compact.formula">20 × 5 × 6 = 600 episodes</span></li>
+              <li>Compact is a strict subset of Full, meant for fast screening</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Wrist cameras are standard inputs</h3>
+            <p>Only <code>head_camera</code> is perturbed. Both gripper cameras stay on their normal mounts and are sent to every policy.</p>
+            <ul class="facts">
+              <li><code>left_camera</code> and <code>right_camera</code>, never perturbed</li>
+              <li>Image size <span data-bind="camera.resolution">320 × 240</span> for the head camera</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Two submission tracks</h3>
+            <p>Tracks separate what a method gains from its training recipe and what it gains from extra data.</p>
+            <ul class="facts">
+              <li><span class="badge badge-a">Track A</span> ViewRange SFT: fine-tuned only on the ViewRange training set</li>
+              <li><span class="badge badge-b">Track B</span> Off-the-shelf checkpoints and unrestricted training data</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>High-throughput, lossless evaluation</h3>
+            <p>Runtime hooks remove redundant rendering and planning work. Scenes, seeds, camera matrices, instructions and rollout semantics stay the same.</p>
+            <ul class="facts">
+              <li>No edits to RoboTwin 2.0-Plus source files</li>
+              <li><b data-bind="accel.speedup">4.59x</b> faster than a render-skipping batched baseline</li>
+              <li>Runs on any <code>1</code> to <code>N</code> GPUs (<b data-bind="accel.per_gpu">~387-425</b> eps/h/GPU; <b data-bind="accel.hours">~6.0 h</b> on 6-GPU ref). <a href="#acceleration">See measurements</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Acceleration ============ -->
+    <section class="section section-alt" id="acceleration" aria-labelledby="h-acceleration">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="h-acceleration">High-throughput evaluation engine</h2>
+          <p>End-effector (<code>ee</code>) episodes spend most of their time in motion planning and physics, so skipping renders is not enough. The ViewRange engine speeds up planning, simulation, policy serving and scheduling on a single GPU or across any multi-GPU host (disjoint or co-located), with zero edits to RoboTwin 2.0-Plus.</p>
+        </div>
+
+        <dl class="kpis" id="accel-kpis"></dl>
+
+        <div class="accel-charts">
+          <div class="chart-card">
+            <h3 id="h-accel-throughput">Evaluation throughput</h3>
+            <p>Episodes per hour, higher is better. Hardware and workload differ between rows and are listed under each name.</p>
+            <div class="chart-host" id="accel-throughput"><p class="loading">Loading measurements…</p></div>
+            <div class="chart-tip" id="accel-throughput-tip" role="status" hidden></div>
+          </div>
+          <div class="chart-card">
+            <h3 id="h-accel-parity">Same 36 episodes, wall time</h3>
+            <p>Seconds on the long-horizon <code>parity36</code> set, lower is better.</p>
+            <div class="chart-host" id="accel-parity"></div>
+            <div class="chart-tip" id="accel-parity-tip" role="status" hidden></div>
+            <p class="chart-note" id="accel-parity-note"></p>
+          </div>
+        </div>
+
+        <div class="lb-panel" id="accel-table"></div>
+        <p class="more"><a href="https://github.com/MINT-SJTU/RoboScope-Kit" target="_blank" rel="noopener">MINT-SJTU/RoboScope-Kit</a> introduced the render-skipping idea that Stage 1 follows. Its centralized render mode targets static cameras and <code>qpos</code> actions. ViewRange mounts a new head-camera pose for each perturbed episode and plans <code>ee</code> actions with cuRobo, and that mode supports neither. Its published speedups are therefore listed as a reference, not as a head-to-head result.</p>
+
+        <h3 class="sub">Where the time is saved</h3>
+        <div class="micro" id="accel-micro"></div>
+
+        <details class="flag-details">
+          <summary>What each flag does</summary>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Optimization</th><th scope="col">Flag</th><th scope="col">Effect</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Intra-chunk render skip</th><td class="flags-cell"><code>--inference-horizon</code></td><td>Steps inside a predicted action chunk skip camera rendering and policy calls. Physics steps are unchanged. On by default.</td></tr>
+                <tr><th scope="row">Fast simulator hooks</th><td class="flags-cell"><code>--fast-sim-hooks</code></td><td>Merges repeated force resets across physics substeps, reads only the active gripper, and drops redundant captures at the first step and after termination.</td></tr>
+                <tr><th scope="row">Lazy and shared cuRobo planner</th><td class="flags-cell"><code>--fast-curobo-planner</code></td><td>Builds batch planning graphs only when first used, and shares warmed planners across compatible tasks in each simulator worker.</td></tr>
+                <tr><th scope="row">Dual-CUDA-stream arm planning</th><td class="flags-cell"><code>--parallel-dual-arm-plan</code></td><td>Plans the left and right arm paths at the same time. Applies to end-effector actions and needs the fast simulator hooks.</td></tr>
+                <tr><th scope="row">Policy micro-batching</th><td class="flags-cell"><code>--max-batch-size</code> <code>--batch-buckets</code></td><td>Batches concurrent requests on the policy GPUs. CUDA MPS is not required.</td></tr>
+                <tr><th scope="row">Dynamic queue and shard balance</th><td class="flags-cell"><code>--dynamic-queue</code> <code>--lpt-shards</code></td><td>Starts the longest tasks first and lets idle workers take the remaining episode blocks.</td></tr>
+                <tr><th scope="row">CPU pinning and memory recycling</th><td class="flags-cell"><code>--numa-pin</code> <code>--worker-max-episodes</code></td><td>Pins workers to nearby CPU cores and restarts them periodically to free GPU memory.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <h3 class="sub">Evaluation commands</h3>
+        <div class="tabs" role="tablist" aria-label="Evaluation command" data-panels="cmd">
+          <button type="button" role="tab" id="cmd-tab-default" data-value="cmd-default" aria-controls="cmd-default" aria-selected="true">Single-GPU Default</button>
+          <button type="button" role="tab" id="cmd-tab-fast" data-value="cmd-fast" aria-controls="cmd-fast" aria-selected="false" tabindex="-1">Single-GPU Fast</button>
+          <button type="button" role="tab" id="cmd-tab-multi" data-value="cmd-multi" aria-controls="cmd-multi" aria-selected="false" tabindex="-1">Multi-GPU (Any N GPUs)</button>
+        </div>
+        <div id="cmd-default" role="tabpanel" aria-labelledby="cmd-tab-default">
+          <p class="cmd-note">Start here to check an adapter. Uses one GPU, without MPS or NUMA pinning. <a href="https://github.com/Bingqi-Huang/RoboTwin-2.0-ViewRange/blob/main/ACCELERATION.md#recipe-1-single-gpu-portable-default-zero-mps-zero-numa" target="_blank" rel="noopener">Recipe 1 in ACCELERATION.md</a></p>
+          <div class="code"><pre><code>python scripts/run_eval.py \
+  --tier compact \
+  --robotwin-repo &lt;PATH_TO_ROBOTWIN2_PLUS&gt; \
+  --output-dir outputs/compact_eval \
+  --external-policy-name my_policy \
+  --external-action-type ee \
+  --external-server-cmd "python -m my_policy.serve --host {host} --port {port}" \
+  --gpu 0</code></pre></div>
+        </div>
+        <div id="cmd-fast" role="tabpanel" aria-labelledby="cmd-tab-fast" hidden>
+          <p class="cmd-note">Adds the lossless simulator and planner hooks on the same single GPU. <a href="https://github.com/Bingqi-Huang/RoboTwin-2.0-ViewRange/blob/main/ACCELERATION.md#recipe-2-single-gpu-accelerated-lossless-simulator--planner-hooks" target="_blank" rel="noopener">Recipe 2 in ACCELERATION.md</a></p>
+          <div class="code"><pre><code>python scripts/run_eval.py \
+  --tier compact \
+  --robotwin-repo &lt;PATH_TO_ROBOTWIN2_PLUS&gt; \
+  --output-dir outputs/compact_fast \
+  --external-policy-name my_policy \
+  --external-action-type ee \
+  --external-server-cmd "python -m my_policy.serve --host {host} --port {port}" \
+  --gpu 0 \
+  --fast-sim-hooks \
+  --fast-curobo-planner \
+  --parallel-dual-arm-plan \
+  --lpt-shards</code></pre></div>
+        </div>
+        <div id="cmd-multi" role="tabpanel" aria-labelledby="cmd-tab-multi" hidden>
+          <p class="cmd-note">Works on any multi-GPU host (<code>2</code>, <code>4</code>, <code>8</code>, or any <code>N</code> GPUs). Split policy and simulation GPUs (4-GPU example below), or pass <code>--gpus 0,1,...</code> co-located. Safe to stop and resume. <a href="https://github.com/Bingqi-Huang/RoboTwin-2.0-ViewRange/blob/main/ACCELERATION.md#recipe-3-multi-gpu-high-throughput-any-n-gpus" target="_blank" rel="noopener">Recipe 3 in ACCELERATION.md</a></p>
+          <div class="code"><pre><code># Adjust GPU IDs for any M+K split (e.g. 0 / 1, 0,1 / 2,3, 0..5 / 6,7)
+# or use --gpus 0,1,2,3 co-located without splitting:
+python scripts/run_eval.py \
+  --tier full \
+  --robotwin-repo &lt;PATH_TO_ROBOTWIN2_PLUS&gt; \
+  --output-dir outputs/full_fast \
+  --external-policy-name my_policy \
+  --external-action-type ee \
+  --external-server-cmd "python -m my_policy.serve --host {host} --port {port} --gpu {gpu}" \
+  --policy-gpus 0,1 \
+  --sim-gpus 2,3 \
+  --workers-per-sim-gpu 8 \
+  --max-batch-size 16 \
+  --batch-wait-ms 8.0 \
+  --batch-buckets 1,4,8,12,16,24 \
+  --fast-sim-hooks \
+  --fast-curobo-planner \
+  --parallel-dual-arm-plan \
+  --dynamic-queue \
+  --queue-block-size 5 \
+  --lpt-shards \
+  --numa-pin auto \
+  --worker-max-episodes 25 \
+  --resume</code></pre></div>
+        </div>
+        <p class="more">Add <code>--dry-run</code> to inspect shards, GPUs and hooks on the CPU first. Every flag is explained in <a href="https://github.com/Bingqi-Huang/RoboTwin-2.0-ViewRange/blob/main/ACCELERATION.md" target="_blank" rel="noopener">ACCELERATION.md</a>.</p>
+      </div>
+    </section>
+
+    <!-- ============ Leaderboard ============ -->
+    <section class="section" id="leaderboard" aria-labelledby="h-leaderboard">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="h-leaderboard">Leaderboard</h2>
+          <p>Success rate in percent. <b>New (mean)</b> averages the Near, Middle and Far groups and sets the rank. Each model links to its public base weights. <b>Zero-Shot</b> rows run the checkpoint as released, and <b>ViewRange SFT</b> rows fine-tune it on the ViewRange training set.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Leaderboard view" id="lb-tabs">
+          <button type="button" role="tab" id="tab-full" data-value="full" aria-controls="lb-panel" aria-selected="true">Full Tier <small data-bind="full.tab">50 × 50 × 6 = 15,000 eps</small></button>
+          <button type="button" role="tab" id="tab-compact" data-value="compact" aria-controls="lb-panel" aria-selected="false" tabindex="-1">Compact Tier, Official Screening <small data-bind="compact.tab">20 × 5 × 6 = 600 eps</small></button>
+          <button type="button" role="tab" id="tab-paired" data-value="paired" aria-controls="lb-panel" aria-selected="false" tabindex="-1">Fine-Tuning Impact <small>ViewRange SFT − Official</small></button>
+        </div>
+
+        <div class="lb-panel" id="lb-panel" role="tabpanel" aria-labelledby="tab-full">
+          <div class="toolbar" id="lb-toolbar">
+            <label class="field" data-tool="track">Track
+              <select id="lb-track">
+                <option value="all">All</option>
+                <option value="A">Track A: ViewRange SFT</option>
+                <option value="B">Track B: Off-the-Shelf / Unrestricted</option>
+              </select>
+            </label>
+            <label class="field"><span id="lb-category-label">Family</span>
+              <select id="lb-category"><option value="all">All</option></select>
+            </label>
+            <label class="field field-grow" data-tool="search">Search
+              <input id="lb-search" type="search" placeholder="Model, weights or category" autocomplete="off">
+            </label>
+            <label class="switch" data-tool="ci">
+              <input id="lb-ci" type="checkbox">
+              <span class="switch-track" aria-hidden="true"></span>
+              <span>Show 95% Bootstrap CIs</span>
+            </label>
+          </div>
+          <div id="lb-note"></div>
+          <div id="lb-content"><p class="loading">Loading results…</p></div>
+          <p class="lb-count" id="lb-count" role="status"></p>
+          <noscript><p class="notice notice-error">The leaderboard needs JavaScript. The same tables are in <a href="https://github.com/Bingqi-Huang/RoboTwin-2.0-ViewRange/blob/main/results/LEADERBOARD.md">results/LEADERBOARD.md</a>.</p></noscript>
+        </div>
+
+        <div class="curve" aria-labelledby="h-curve" role="region">
+          <div class="curve-head">
+            <div>
+              <h3 id="h-curve">How success falls as the camera moves away</h3>
+              <p>Full Tier, official checkpoints against the same models after ViewRange fine-tuning. Hover, tap or tab to a camera group for values and intervals.</p>
+            </div>
+            <div class="seg" id="curve-base" role="group" aria-label="Base model shown in the chart"></div>
+          </div>
+          <div class="legend" id="curve-legend"></div>
+          <div class="curve-panels" id="curve-panels"></div>
+          <div class="chart-tip" id="curve-tip" role="status" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Visuals ============ -->
+    <section class="section section-alt" id="visuals" aria-labelledby="h-visuals">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="h-visuals">Visuals</h2>
+          <p>Select an image to open it at full size and zoom in.</p>
+        </div>
+        <div class="gallery">
+          <figure class="shot shot-wide">
+            <button type="button" class="shot-btn" data-full="./assets/multiview_examples.png" data-title="Training renders along each axis">
+              <img src="./assets/multiview_examples.png" width="2100" height="460" loading="lazy" alt="Five head-camera renders of the blocks_ranking_rgb task: normal camera, distance, azimuth, elevation and three-axis rotation.">
+            </button>
+            <figcaption><b>Training renders along each axis.</b> Head-camera frames from the <code>blocks_ranking_rgb</code> task. The label under each frame gives its exact camera offset.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button type="button" class="shot-btn" data-full="./assets/fig_cameras.png" data-title="Camera positions in training and evaluation">
+              <img src="./assets/fig_cameras.png" width="1636" height="410" loading="lazy" alt="Camera trajectories along distance, azimuth and elevation around the table pivot, with example views.">
+            </button>
+            <figcaption><b>Camera positions in training and evaluation.</b> Panel (b) shows the RoboTwin 2.0 scene used by ViewRange. Blue marks the training range and orange marks new cameras. Panel (a) shows a LIBERO scene for reference and is not part of this benchmark.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button type="button" class="shot-btn" data-full="./assets/fig_app_views_robotwin.png" data-title="Rendered views by camera group">
+              <img class="crop" src="./assets/fig_app_views_robotwin.png" width="1166" height="1356" loading="lazy" alt="Grid of rendered views by camera group and axis, from the normal camera to azimuth 75 degrees, distance 2.00 and rotation 10 degrees.">
+            </button>
+            <figcaption><b>Rendered views by camera group.</b> Border colors mark the group, from the normal camera to the far band. The preview is cropped. Open it to see all twelve views.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Protocol ============ -->
+    <section class="section" id="protocol" aria-labelledby="h-protocol">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="h-protocol">Camera protocol</h2>
+          <p>Each perturbed episode changes one axis. Pick an axis to see which values belong to each camera group.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Camera axis" id="axis-tabs">
+          <button type="button" role="tab" id="axis-tab-distance" data-value="distance" aria-controls="axis-panel" aria-selected="true">Distance</button>
+          <button type="button" role="tab" id="axis-tab-azimuth" data-value="azimuth" aria-controls="axis-panel" aria-selected="false" tabindex="-1">Azimuth</button>
+          <button type="button" role="tab" id="axis-tab-elevation" data-value="elevation" aria-controls="axis-panel" aria-selected="false" tabindex="-1">Elevation</button>
+          <button type="button" role="tab" id="axis-tab-rotation" data-value="rotation" aria-controls="axis-panel" aria-selected="false" tabindex="-1">Rotation</button>
+        </div>
+        <div class="axis-panel" id="axis-panel" role="tabpanel" aria-labelledby="axis-tab-distance">
+          <p class="axis-desc" id="axis-desc"></p>
+          <div class="axis-band" id="axis-band"><p class="loading">Loading camera ranges…</p></div>
+          <div class="axis-detail">
+            <div class="axis-schematic" id="axis-schematic"></div>
+            <div class="table-scroll" id="axis-spans"></div>
+          </div>
+        </div>
+
+        <div class="protocol-grid">
+          <div>
+            <h3>Nominal geometry</h3>
+            <dl class="spec" id="geometry-spec"></dl>
+          </div>
+          <div>
+            <h3>Compared with Official RoboTwin 2.0-Plus</h3>
+            <div class="table-scroll" id="official-compare"></div>
+          </div>
+        </div>
+        <p class="more">Transforms, seeding and scoring rules are in <a href="https://github.com/Bingqi-Huang/RoboTwin-2.0-ViewRange/blob/main/PROTOCOL.md" target="_blank" rel="noopener">PROTOCOL.md</a>.</p>
+      </div>
+    </section>
+
+    <!-- ============ Dataset ============ -->
+    <section class="section section-alt" id="dataset" aria-labelledby="h-dataset">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="h-dataset">Training dataset</h2>
+          <p>The official RoboTwin 2.0 <code>aloha-agilex_clean_50</code> demonstrations, replayed and rendered again with two extra head cameras inside the training range.</p>
+        </div>
+        <div class="split">
+          <div class="dataset-card">
+            <p class="dataset-id"><a href="https://huggingface.co/datasets/Bingqiii/RoboTwin-2.0-ViewRange" target="_blank" rel="noopener">Bingqiii/RoboTwin-2.0-ViewRange</a></p>
+            <dl class="spec">
+              <div><dt>Demonstrations</dt><dd>2,500 (50 tasks × 50)</dd></div>
+              <div><dt>Size</dt><dd>~43 GB of raw renders</dd></div>
+              <div><dt>Archives</dt><dd>50 <code>.tar</code> files, one per task</dd></div>
+              <div><dt>Camera manifest</dt><dd><code>manifests/train_cameras.jsonl</code></dd></div>
+              <div><dt>Camera streams</dt><dd>5 per demonstration</dd></div>
+              <div><dt>License</dt><dd>MIT, matching upstream <a href="https://huggingface.co/datasets/TianxingChen/RoboTwin2.0" target="_blank" rel="noopener">TianxingChen/RoboTwin2.0</a></dd></div>
+            </dl>
+            <h3>Camera streams</h3>
+            <ul class="streams">
+              <li><code>head_camera</code> normal head camera</li>
+              <li><code>head_camera_pert_0</code> first camera in the training range</li>
+              <li><code>head_camera_pert_1</code> second camera in the training range</li>
+              <li><code>left_camera</code> left wrist, unperturbed</li>
+              <li><code>right_camera</code> right wrist, unperturbed</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Download</h3>
+            <div class="tabs tabs-small" role="tablist" aria-label="Download command" data-panels="dl">
+              <button type="button" role="tab" id="dl-tab-hf" data-value="dl-hf" aria-controls="dl-hf" aria-selected="true">hf download</button>
+              <button type="button" role="tab" id="dl-tab-cli" data-value="dl-cli" aria-controls="dl-cli" aria-selected="false" tabindex="-1">huggingface-cli</button>
+            </div>
+            <div id="dl-hf" role="tabpanel" aria-labelledby="dl-tab-hf">
+              <div class="code"><pre><code>hf download Bingqiii/RoboTwin-2.0-ViewRange \
+  --repo-type dataset \
+  --local-dir data/viewrange</code></pre></div>
+            </div>
+            <div id="dl-cli" role="tabpanel" aria-labelledby="dl-tab-cli" hidden>
+              <div class="code"><pre><code>huggingface-cli download Bingqiii/RoboTwin-2.0-ViewRange \
+  --repo-type dataset \
+  --local-dir data/viewrange</code></pre></div>
+              <p class="cmd-note">For older <code>huggingface_hub</code> versions that do not include <code>hf</code>.</p>
+            </div>
+            <h3>Unpack</h3>
+            <div class="code"><pre><code>mkdir -p data/viewrange_raw
+find data/viewrange -name '*.tar' \
+  -exec tar -xf {} -C data/viewrange_raw \;</code></pre></div>
+            <p class="more">HDF5 fields, checksums and rendering instructions are in <a href="https://github.com/Bingqi-Huang/RoboTwin-2.0-ViewRange/blob/main/DATASET.md" target="_blank" rel="noopener">DATASET.md</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Submit ============ -->
+    <section class="section" id="submit" aria-labelledby="h-submit">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="h-submit">Submit a model</h2>
+          <p>Any architecture or framework works. The evaluator talks to your policy over JSON on a WebSocket, so the policy can live in its own environment.</p>
+        </div>
+        <div class="split">
+          <ol class="steps">
+            <li>
+              <h3>Wrap your policy</h3>
+              <p>Subclass <code>ViewRangePolicy</code> and serve it. Actions can be end-effector poses (<code>ee</code>) or joint angles (<code>qpos</code>).</p>
+            </li>
+            <li>
+              <h3>Run a frozen manifest</h3>
+              <p>Use <code>--tier compact</code> to screen a model and <code>--tier full</code> for a Full Tier entry. The runner checks every episode against the manifest.</p>
+            </li>
+            <li>
+              <h3>Score the run</h3>
+              <div class="code"><pre><code>python scripts/score_results.py \
+  outputs/full_fast/episode_results.jsonl</code></pre></div>
+            </li>
+            <li>
+              <h3>Send the results</h3>
+              <p>Open a pull request or issue on <a href="https://github.com/Bingqi-Huang/RoboTwin-2.0-ViewRange" target="_blank" rel="noopener">GitHub</a> with <code>episode_results.jsonl</code>, the model name, the tier, the track and a short description of the training data.</p>
+            </li>
+          </ol>
+          <div>
+            <h3>Minimal WebSocket adapter</h3>
+            <div class="code"><pre><code>import asyncio
+import numpy as np
+from robotwin_viewrange.example_adapter import (
+    ViewRangePolicy, ViewRangePolicyBridge, serve_websocket,
+)
+
+class MyPolicy(ViewRangePolicy):
+    def __init__(self, ckpt_path: str) -&gt; None:
+        self.model = load_my_model(ckpt_path)
+
+    def reset(self, session_id: str) -&gt; None:
+        self.model.clear_history(session_id)
+
+    def predict_chunk(
+        self, *, session_id, head_rgb, left_wrist_rgb,
+        right_wrist_rgb, state, instruction, chunk_horizon,
+    ) -&gt; np.ndarray:
+        # shape: (chunk_horizon, action_dim)
+        return self.model.act(
+            head_rgb=head_rgb,
+            left_wrist_rgb=left_wrist_rgb,
+            right_wrist_rgb=right_wrist_rgb,
+            state=state,
+            instruction=instruction,
+            horizon=chunk_horizon,
+        )
+
+bridge = ViewRangePolicyBridge(
+    MyPolicy("path/to/checkpoint"),
+    action_type="ee", action_horizon=32,
+)
+asyncio.run(serve_websocket(bridge, host="127.0.0.1", port=9100))</code></pre></div>
+            <p class="more">The full message format is in <a href="https://github.com/Bingqi-Huang/RoboTwin-2.0-ViewRange/blob/main/THIRD_PARTY_INTERFACE.md" target="_blank" rel="noopener">THIRD_PARTY_INTERFACE.md</a>.</p>
+          </div>
+        </div>
+
+        <div class="tracks">
+          <article class="track track-a">
+            <h3><span class="badge badge-a">Track A</span> ViewRange SFT</h3>
+            <p>Fine-tune only on the 2,500 ViewRange demonstrations. Do not train on cameras from the held-out interval or the new bands.</p>
+          </article>
+          <article class="track track-b">
+            <h3><span class="badge badge-b">Track B</span> Off-the-shelf / unrestricted</h3>
+            <p>Use any data or pretraining mixture, including public checkpoints trained elsewhere. List the data sources in the submission.</p>
+          </article>
+        </div>
+
+        <h3 class="sub" id="citation">Citation</h3>
+        <p class="cmd-note">Please also cite RoboTwin 2.0 and RoboTwin 2.0-Plus, which provide the tasks, assets and simulator.</p>
+        <div class="code"><pre><code>@misc{robotwin2_viewrange,
+  title        = {RoboTwin 2.0-ViewRange},
+  author       = {{RoboTwin 2.0-ViewRange Contributors}},
+  year         = {2026},
+  howpublished = {\url{https://github.com/Bingqi-Huang/RoboTwin-2.0-ViewRange}}
+}</code></pre></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-brand">RoboTwin 2.0-ViewRange</p>
+        <p>Released under the <a href="https://github.com/Bingqi-Huang/RoboTwin-2.0-ViewRange/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>. © 2026 RoboTwin 2.0-ViewRange Contributors.</p>
+      </div>
+      <div>
+        <p>Built on <a href="https://github.com/TianxingChen/RoboTwin" target="_blank" rel="noopener">RoboTwin 2.0</a> (© 2025 Tianxing Chen and the RoboTwin authors) and RoboTwin 2.0-Plus (© 2025 The RoboTwin 2.0-Plus authors, Huawei Technologies). Both use the MIT License.</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <p id="lightbox-title"></p>
+      <div class="lightbox-tools">
+        <button type="button" id="lightbox-out" aria-label="Zoom out">−</button>
+        <span id="lightbox-scale" aria-live="polite">100%</span>
+        <button type="button" id="lightbox-in" aria-label="Zoom in">+</button>
+        <button type="button" id="lightbox-close">Close</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage"><img id="lightbox-img" alt=""></div>
+  </dialog>
+</body>
+</html>
