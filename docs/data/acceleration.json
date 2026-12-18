@@ -1,0 +1,111 @@
+{
+  "summary": {
+    "single_worker_stage1_eps_per_hour": 29.06,
+    "single_worker_stage1_sec_per_episode": 123.88,
+    "vanilla_estimated_eps_per_hour": 13.0,
+    "vanilla_estimated_sec_per_episode": 280.0,
+    "viewrange_reference_gpus": 6,
+    "viewrange_per_gpu_eps_per_hour_range": [387, 425],
+    "viewrange_6gpu_eps_per_hour": 2507.0,
+    "viewrange_6gpu_eps_per_hour_range": [2319, 2550],
+    "viewrange_full_15k_hours": 6.0,
+    "viewrange_full_15k_hours_range": [5.88, 6.47],
+    "speedup_vs_batched_baseline_parity36": 4.59,
+    "speedup_vs_batched_baseline_parity36_per_gpu": 3.06,
+    "speedup_vs_batched_baseline_parity36_no_dual": 4.11,
+    "speedup_vs_stage1_single_worker_per_gpu": 14.4,
+    "speedup_vs_stage1_single_worker_total": 86.3,
+    "speedup_vs_vanilla_per_gpu_est": 32.1,
+    "speedup_vs_vanilla_total_est": 192.8
+  },
+  "comparison_tiers": [
+    {
+      "id": "vanilla_robotwin2",
+      "name": "Vanilla RoboTwin 2.0 (Serial Step-by-Step)",
+      "config": "1 GPU worker, per-step rendering, eager cuRobo init, unused front_camera on",
+      "eps_per_hour": 13.0,
+      "time_15k_str": "~1,150+ h (est., 1 GPU)",
+      "speedup_vs_vanilla": "~1.0x",
+      "speedup_vs_stage1_batched": "-",
+      "note": "Estimated from measured 31.3x extra get_obs and policy calls across 3,908 control steps (vs 125 chunk boundaries) plus redundant front_camera RT rendering."
+    },
+    {
+      "id": "roboscope_kit_ref",
+      "name": "RoboScope-Kit (MINT-SJTU Reference, qpos Only)",
+      "config": "4x RTX PRO 5000 (qpos static-camera RoboTwin Easy, central render)",
+      "url": "https://github.com/MINT-SJTU/RoboScope-Kit",
+      "eps_per_hour": null,
+      "time_15k_str": "66 min / 5,000 Easy qpos eps",
+      "speedup_vs_vanilla": "13.2x (1 GPU) - 15.8x (4 GPUs)",
+      "speedup_vs_stage1_batched": "Reference",
+      "note": "Published RoboScope-Kit speedups apply to static-camera qpos tasks; its centralized render mode does not support dual-arm end-effector (ee) cuRobo planning or dynamic camera re-mounting."
+    },
+    {
+      "id": "stage1_single_worker",
+      "name": "Stage 1: RoboScope-Style Render Skip (1 Worker)",
+      "config": "lean_camera + chunk skip (96.8% fewer renders) + fast_curobo_planner",
+      "eps_per_hour": 29.06,
+      "time_15k_str": "516 h (1 worker)",
+      "speedup_vs_vanilla": "~2.2x (1 worker)",
+      "speedup_vs_stage1_batched": "-",
+      "note": "Measured (123.88 s/ep). Still leaves 90.1% of runtime inside take_action() (64.5% sequential cuRobo plan_path, 14.0% PhysX, 11.5% passive-force & Python overhead)."
+    },
+    {
+      "id": "stage1_batched",
+      "name": "Stage 1: RoboScope-Style Batched Baseline (Multi-GPU)",
+      "config": "B=8 dynamic server, 2+2 GPUs, lean_camera + chunk skip + fast_curobo",
+      "eps_per_hour": 64.0,
+      "time_15k_str": "33.7 min on parity36",
+      "speedup_vs_vanilla": "~4.9x (parity36)",
+      "speedup_vs_stage1_batched": "1.00x (baseline)",
+      "note": "Measured end-to-end on the 36-episode parity36 long-horizon benchmark (2,024.7 s wall time)."
+    },
+    {
+      "id": "viewrange_engine_411",
+      "name": "ViewRange Engine (+ Fast Sim Hooks & Dynamic Queue)",
+      "config": "+ --fast-sim-hooks + --dynamic-queue + --lpt-shards (B=16, 1+5 GPUs ref)",
+      "eps_per_hour": 263.0,
+      "time_15k_str": "8.2 min on parity36",
+      "speedup_vs_vanilla": "~20x (parity36)",
+      "speedup_vs_stage1_batched": "4.11x",
+      "note": "Measured on parity36 (492.8 s vs 2,024.7 s on a 6-GPU reference split). Eliminates 85.3% of redundant _entity_qf resets and eliminates tail stragglers."
+    },
+    {
+      "id": "viewrange_engine_full",
+      "name": "ViewRange Full Engine (+ Dual-Stream cuRobo Plan)",
+      "config": "+ --parallel-dual-arm-plan (scales to any 1..N GPUs; 6 GPUs ref, ~387-425 eps/h/GPU)",
+      "eps_per_hour": 2507.0,
+      "time_15k_str": "~6.0 h / 15k eps (6-GPU ref)",
+      "speedup_vs_vanilla": "~32x / GPU (~193x on 6-GPU ref, est.)",
+      "speedup_vs_stage1_batched": "4.59x total / ~3.06x per GPU (parity36: 440.8 s)",
+      "note": "Supports single-GPU (--gpu 0) or arbitrary N-GPU runs (disjoint or co-located). Measured on a 6-GPU reference node: 440.8 s on parity36 and 3.53-3.88 h for 9,000 Full-Tier ee episodes (2,319-2,550 eps/h total; ~387-425 eps/h per GPU)."
+    }
+  ],
+  "microbenchmarks": [
+    {
+      "label": "Intra-chunk render & RPC skipping",
+      "metric": "96.8% reduction in get_obs / WS calls",
+      "detail": "125 calls instead of 3,908 across 6 measured episodes (31.3x fewer SAPIEN renders)"
+    },
+    {
+      "label": "Fast simulator passive-force coalescing",
+      "metric": "85.3%-85.8% redundant calls eliminated",
+      "detail": "Eliminated 370,796/434,620 (place_dual_shoes) and 607,838/708,412 (blocks_ranking_rgb) _entity_qf calls"
+    },
+    {
+      "label": "Dual-CUDA-stream bimanual cuRobo planning",
+      "metric": "1.40x plan_path speedup (10/10 exact parity)",
+      "detail": "Paired left+right plan_path wall time drops from 118.14 ms/pair to 84.29 ms/pair"
+    },
+    {
+      "label": "Compile-bucketed policy micro-batching (B=16 + prompt cache)",
+      "metric": "2.28x-2.73x server throughput",
+      "detail": "OpenWAM server throughput rises from 5.14 (cold B=1) / 6.14 (cached B=1) to 14.01 chunks/s at B=16 (26.4 GiB peak VRAM)"
+    },
+    {
+      "label": "LingBot-VA 3D VAE & KV-cache optimization",
+      "metric": "8.3x VAE decode/encode speedup; ~27.2 h / 15k eps",
+      "detail": "channels_last_3d VAE + contiguous FastKVCacheSlotPool + PrecomputedTextKVCache (measured on a 6-GPU reference node)"
+    }
+  ]
+}

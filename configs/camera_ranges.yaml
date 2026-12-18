@@ -1,0 +1,142 @@
+# RoboTwin 2.0-ViewRange Camera Specification
+#
+# Defines the nominal head camera, tabletop orbit pivot, visibility settings,
+# and camera variation ranges across four independent perturbation axes:
+# distance, azimuth, elevation, and rotation.
+#
+# All values match the benchmark experimental configuration verbatim.
+
+benchmark: robotwin2_viewrange
+embodiment: aloha-agilex
+camera_seed: 2027
+
+# Hide the static visual-only camera mount pole/housing links in SAPIEN 3 during
+# ViewRange rendering and evaluation (no collision geometry is affected).
+hide_camera_mount: true
+camera_mount_links:
+  - camera_base_link
+  - camera_link1
+  - camera_link2
+
+# Nominal aloha-agilex head_camera from RoboTwin2.0-Plus/assets/embodiments/aloha-agilex/config.yml
+nominal_head_camera:
+  name: head_camera
+  type: D435
+  width: 320
+  height: 240
+  fovy_deg: 37.0
+  near: 0.1
+  far: 100.0
+  position: [-0.032, -0.45, 1.35]
+  forward: [0.0, 0.6, -0.8]
+  left: [-1.0, 0.0, 0.0]
+
+# Tabletop orbit pivot [0, 0, table_surface_z + table_z_bias]
+table_surface_z: 0.74
+task_table_z_bias:
+  place_dual_shoes: -0.1
+min_safe_camera_z: 0.85
+
+# Reference specification of the official RoboTwin 2.0-Plus Camera Viewpoints
+# configuration (demo_camera.yml) for comparison.
+official_robotwin_plus_camera_viewpoints:
+  hide_camera_mount: false
+  random_head_camera_dis: 0.0
+  legacy_pivot_z: 0.37
+  distance:
+    enabled: true
+    prob: 1.0
+    range: [0.85, 1.0]
+  orbit:
+    enabled: false
+    prob: 1.0
+    azimuth_cone_deg: [0.0, 10.0]
+    elevation_cone_deg: [0.0, 10.0]
+    distance_variation: 0.1
+  rotation:
+    enabled: true
+    prob: 1.0
+    range_deg: [0.0, 5.0]
+    frame: world
+
+# Four camera axes of RoboTwin 2.0-ViewRange.
+# For every axis:
+#   - training_range is the closed range used in training, excluding held_out
+#     (and excluding the nominal deadband [0.99, 1.01] on distance).
+#   - held_out is an interior interval inside training_range that never appears
+#     in the training set.
+#   - near, middle, and far are three disjoint half-open bands (lo, hi] beyond
+#     training_range that never appear in the training set.
+axes:
+  distance:
+    nominal: 1.0
+    nominal_deadband: 0.01  # exclude [0.99, 1.01] from pure-distance training draws
+    training_range: [0.85, 1.55]
+    held_out: [1.23, 1.32]
+    bands:
+      near: [1.55, 1.70]    # (1.55, 1.70]
+      middle: [1.70, 1.85]  # (1.70, 1.85]
+      far: [1.85, 2.00]     # (1.85, 2.00]
+
+  azimuth:
+    signed: true
+    training_range_abs_deg: [1.0, 45.0]
+    held_out_abs_deg: [16.0, 24.0]
+    bands_abs_deg:
+      near: [45.0, 55.0]    # (45, 55] deg in magnitude
+      middle: [55.0, 65.0]  # (55, 65] deg in magnitude
+      far: [65.0, 75.0]     # (65, 75] deg in magnitude
+
+  elevation:
+    positive_only: true     # upward-only elevation (+el)
+    training_range_deg: [1.0, 8.0]
+    held_out_deg: [5.0, 6.0]
+    bands_deg:
+      near: [8.0, 15.0]     # (8, 15] deg
+      middle: [15.0, 22.0]  # (15, 22] deg
+      far: [22.0, 30.0]     # (22, 30] deg
+
+  rotation:
+    signed: true
+    independent_axes: [yaw, pitch, roll]  # camera-local Z (yaw), Y (pitch), X (roll)
+    training_range_abs_deg: [1.0, 7.0]
+    held_out_abs_deg: [4.0, 6.0]
+    bands_abs_deg:
+      near: [7.0, 8.0]      # (7, 8] deg in magnitude
+      middle: [8.0, 9.0]    # (8, 9] deg in magnitude
+      far: [9.0, 10.0]      # (9, 10] deg in magnitude
+
+# Balanced multi-camera training replay defaults (2,500 demonstrations x 2 perturbed views)
+training_sampling:
+  perturbed_views_per_episode: 2
+  axis_cycle: [distance, azimuth, elevation, rotation]
+  axis_probs:
+    distance: 0.25
+    azimuth: 0.25
+    elevation: 0.25
+    rotation: 0.25
+
+# 20-episode pixel verification gate before full dataset re-rendering
+pixel_gate:
+  num_tasks: 10
+  episodes_per_task: 2
+  default_tasks:
+    - adjust_bottle
+    - beat_block_hammer
+    - blocks_ranking_rgb
+    - click_alarmclock
+    - grab_roller
+    - handover_block
+    - open_laptop
+    - place_empty_cup
+    - stack_blocks_three
+    - turn_switch
+  max_qpos_err: 1.0e-5
+  max_endpose_err: 1.0e-5
+  max_rgb_mae_255: 1.5
+  max_wrist_rgb_mae_255: 1.5
+  min_ssim: 0.980
+  chromatic_rb_threshold: 20.0
+  min_chromatic_bgr_swap_mae_255: 10.0
+  min_bgr_swap_ratio: 2.5
+  max_side_effect_diff: 0.0

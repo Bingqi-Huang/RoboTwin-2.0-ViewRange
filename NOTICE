@@ -1,0 +1,44 @@
+RoboTwin 2.0-ViewRange
+======================
+
+RoboTwin 2.0-ViewRange is a benchmark, evaluation suite, and multi-view camera
+dataset built on top of RoboTwin 2.0-Plus and RoboTwin 2.0 for studying
+closed-loop generalization across wide camera viewpoint variations.
+
+This software is distributed under the MIT License (see LICENSE).
+
+-------------------------------------------------------------------------------
+Lineage / Attribution
+-------------------------------------------------------------------------------
+
+1. Upstream Base: RoboTwin 2.0
+   Copyright (c) 2025 Tianxing Chen and the RoboTwin authors.
+   https://github.com/TianxingChen/RoboTwin
+   https://robotwin-platform.github.io/
+   Licensed under the MIT License.
+
+   Provides the underlying SAPIEN bimanual manipulation environments, 50-task
+   suite, `aloha-agilex` embodiment assets, and `aloha-agilex_clean_50` source
+   demonstrations (verified MIT License on `TianxingChen/RoboTwin2.0`).
+
+2. Intermediate Upstream: RoboTwin 2.0-Plus
+   Copyright (c) 2025 The RoboTwin 2.0-Plus authors (Huawei Technologies).
+   Licensed under the MIT License.
+
+   Extended RoboTwin 2.0 with structured perturbation categories (sensor noise,
+   lighting, camera viewpoints, robot initial-state perturbation, background,
+   object, and language perturbations). RoboTwin 2.0-ViewRange uses RoboTwin
+   2.0-Plus unmodified (pinned to commit 8f07761) and applies all camera
+   re-mounting and mount-hiding hooks purely at runtime.
+
+3. RoboTwin 2.0-ViewRange Additions
+   Copyright (c) 2026 RoboTwin 2.0-ViewRange Contributors.
+   Licensed under the MIT License.
+
+   - Wide-range four-axis camera specification (distance, azimuth, upward-only
+     elevation, and 3-axis local rotation) across six paired camera groups
+     (`normal`, `training_range`, `held_out`, `near`, `middle`, `far`).
+   - Standalone camera geometry, classification, frozen 15,000-episode /
+     600-episode evaluation manifests with SHA-256 verification, single-GPU
+     runtime wrapper, third-party WebSocket adapter, task-cluster bootstrap
+     scoring tools, and streamlined reference results.

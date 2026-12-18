@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robotwin-viewrange"
+version = "1.0.0"
+description = "RoboTwin 2.0-ViewRange: A wide-range camera viewpoint benchmark built on RoboTwin 2.0-Plus"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "pyyaml>=6.0",
+  "pillow>=9.5",
+  "websockets>=12.0",
+]
+
+[project.optional-dependencies]
+data = [
+  "h5py>=3.8",
+  "opencv-python>=4.8",
+]
+dev = [
+  "pytest>=7.4",
+]
+
+[tool.setuptools.packages.find]
+include = ["robotwin_viewrange*"]

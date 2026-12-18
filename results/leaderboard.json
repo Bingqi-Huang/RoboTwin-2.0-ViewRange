@@ -1,0 +1,5264 @@
+{
+  "full_tier": {
+    "models": [
+      {
+        "model": "OpenWAM-Alpha-Sim-RoboTwin-Full",
+        "family": "OpenWAM-Alpha",
+        "base_weights": "OpenWAM/OpenWAM-Alpha-Sim-RoboTwin-Full",
+        "base_weights_url": "https://huggingface.co/OpenWAM/OpenWAM-Alpha-Sim-RoboTwin-Full",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "full_50x50x6/openwam_alpha_robotwin_full__official.jsonl",
+        "official_file": "official_camera_viewpoints/openwam_alpha_robotwin_full__official.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 50,
+          "n_episodes": 15000,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 92.76,
+              "ci_lo": 89.399,
+              "ci_hi": 95.6,
+              "n": 2500
+            },
+            "training_range": {
+              "rate": 45.68,
+              "ci_lo": 41.04,
+              "ci_hi": 50.640999999999984,
+              "n": 2500
+            },
+            "held_out": {
+              "rate": 32.12,
+              "ci_lo": 27.16,
+              "ci_hi": 37.64,
+              "n": 2500
+            },
+            "near": {
+              "rate": 20.64,
+              "ci_lo": 16.8,
+              "ci_hi": 24.92,
+              "n": 2500
+            },
+            "middle": {
+              "rate": 14.72,
+              "ci_lo": 10.56,
+              "ci_hi": 19.28,
+              "n": 2500
+            },
+            "far": {
+              "rate": 9.88,
+              "ci_lo": 6.24,
+              "ci_hi": 14.12,
+              "n": 2500
+            },
+            "new_cameras": {
+              "rate": 15.08,
+              "ci_lo": 11.319666666666667,
+              "ci_hi": 19.293333333333333,
+              "n": 7500
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 45.84615384615385,
+                "ci_lo": 39.38461538461539,
+                "ci_hi": 52.61538461538461,
+                "n": 650
+              },
+              "azimuth": {
+                "rate": 27.846153846153847,
+                "ci_lo": 22.0,
+                "ci_hi": 34.15769230769225,
+                "n": 650
+              },
+              "elevation": {
+                "rate": 86.66666666666667,
+                "ci_lo": 81.0,
+                "ci_hi": 91.66666666666667,
+                "n": 600
+              },
+              "rotation": {
+                "rate": 23.833333333333332,
+                "ci_lo": 17.833333333333332,
+                "ci_hi": 30.5,
+                "n": 600
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 23.076923076923077,
+                "ci_lo": 15.538461538461538,
+                "ci_hi": 31.53846153846154,
+                "n": 650
+              },
+              "azimuth": {
+                "rate": 16.923076923076923,
+                "ci_lo": 10.0,
+                "ci_hi": 24.76923076923077,
+                "n": 650
+              },
+              "elevation": {
+                "rate": 83.66666666666667,
+                "ci_lo": 77.16666666666667,
+                "ci_hi": 89.5,
+                "n": 600
+              },
+              "rotation": {
+                "rate": 6.833333333333333,
+                "ci_lo": 3.3333333333333335,
+                "ci_hi": 11.004166666666606,
+                "n": 600
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 13.282051282051283,
+                "ci_lo": 6.717948717948718,
+                "ci_hi": 21.07820512820511,
+                "n": 1950
+              },
+              "azimuth": {
+                "rate": 3.8461538461538463,
+                "ci_lo": 1.5384615384615385,
+                "ci_hi": 6.564102564102564,
+                "n": 1950
+              },
+              "elevation": {
+                "rate": 41.72222222222222,
+                "ci_lo": 34.44444444444444,
+                "ci_hi": 49.22222222222222,
+                "n": 1800
+              },
+              "rotation": {
+                "rate": 2.5555555555555554,
+                "ci_lo": 1.2777777777777777,
+                "ci_hi": 4.111111111111111,
+                "n": 1800
+              }
+            }
+          }
+        },
+        "official_camera_viewpoints": {
+          "rate": 26.84,
+          "ci_lo": 21.36,
+          "ci_hi": 32.72,
+          "n": 2500
+        }
+      },
+      {
+        "model": "OpenWAM-Alpha-Sim-RoboTwin-Full + ViewRange SFT",
+        "family": "OpenWAM-Alpha",
+        "base_weights": "OpenWAM/OpenWAM-Alpha-Sim-RoboTwin-Full",
+        "base_weights_url": "https://huggingface.co/OpenWAM/OpenWAM-Alpha-Sim-RoboTwin-Full",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "ViewRange Multi-View SFT",
+        "submission_track": "Track A (ViewRange SFT)",
+        "file": "full_50x50x6/openwam_alpha_robotwin_full__viewrange_sft.jsonl",
+        "official_file": "official_camera_viewpoints/openwam_alpha_robotwin_full__viewrange_sft.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 50,
+          "n_episodes": 15000,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 90.6,
+              "ci_lo": 87.16,
+              "ci_hi": 93.72,
+              "n": 2500
+            },
+            "training_range": {
+              "rate": 88.24,
+              "ci_lo": 84.48,
+              "ci_hi": 91.6,
+              "n": 2500
+            },
+            "held_out": {
+              "rate": 76.28,
+              "ci_lo": 72.279,
+              "ci_hi": 80.12,
+              "n": 2500
+            },
+            "near": {
+              "rate": 52.24,
+              "ci_lo": 46.199000000000005,
+              "ci_hi": 58.44,
+              "n": 2500
+            },
+            "middle": {
+              "rate": 24.64,
+              "ci_lo": 19.12,
+              "ci_hi": 30.92,
+              "n": 2500
+            },
+            "far": {
+              "rate": 16.52,
+              "ci_lo": 11.88,
+              "ci_hi": 21.840999999999987,
+              "n": 2500
+            },
+            "new_cameras": {
+              "rate": 31.133333333333333,
+              "ci_lo": 26.053333333333335,
+              "ci_hi": 36.80033333333333,
+              "n": 7500
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 89.38461538461539,
+                "ci_lo": 84.61538461538461,
+                "ci_hi": 93.69615384615379,
+                "n": 650
+              },
+              "azimuth": {
+                "rate": 86.46153846153847,
+                "ci_lo": 82.15384615384616,
+                "ci_hi": 90.3076923076923,
+                "n": 650
+              },
+              "elevation": {
+                "rate": 89.5,
+                "ci_lo": 85.5,
+                "ci_hi": 93.16666666666667,
+                "n": 600
+              },
+              "rotation": {
+                "rate": 87.66666666666667,
+                "ci_lo": 83.66666666666667,
+                "ci_hi": 91.33333333333333,
+                "n": 600
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 44.76923076923077,
+                "ci_lo": 38.0,
+                "ci_hi": 52.0,
+                "n": 650
+              },
+              "azimuth": {
+                "rate": 88.3076923076923,
+                "ci_lo": 84.15384615384616,
+                "ci_hi": 92.0,
+                "n": 650
+              },
+              "elevation": {
+                "rate": 90.5,
+                "ci_lo": 85.83333333333333,
+                "ci_hi": 94.66666666666667,
+                "n": 600
+              },
+              "rotation": {
+                "rate": 83.16666666666667,
+                "ci_lo": 78.33333333333333,
+                "ci_hi": 87.66666666666667,
+                "n": 600
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 24.307692307692307,
+                "ci_lo": 19.743589743589745,
+                "ci_hi": 29.641025641025642,
+                "n": 1950
+              },
+              "azimuth": {
+                "rate": 30.358974358974358,
+                "ci_lo": 24.05128205128205,
+                "ci_hi": 37.17948717948718,
+                "n": 1950
+              },
+              "elevation": {
+                "rate": 22.72222222222222,
+                "ci_lo": 16.27777777777778,
+                "ci_hi": 29.88888888888889,
+                "n": 1800
+              },
+              "rotation": {
+                "rate": 47.77777777777778,
+                "ci_lo": 41.77638888888889,
+                "ci_hi": 54.0,
+                "n": 1800
+              }
+            }
+          }
+        },
+        "official_camera_viewpoints": {
+          "rate": 57.36,
+          "ci_lo": 51.68,
+          "ci_hi": 63.16,
+          "n": 2500
+        }
+      },
+      {
+        "model": "OpenWAM-Study Single-System Vanilla",
+        "family": "OpenWAM-Study",
+        "base_weights": "OpenWAM/robotwin_single_system_vanilla",
+        "base_weights_url": "https://huggingface.co/OpenWAM/robotwin_single_system_vanilla",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "full_50x50x6/openwam_study_single_system_vanilla__official.jsonl",
+        "official_file": "official_camera_viewpoints/openwam_study_single_system_vanilla__official.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 50,
+          "n_episodes": 15000,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 84.64,
+              "ci_lo": 80.12,
+              "ci_hi": 88.68,
+              "n": 2500
+            },
+            "training_range": {
+              "rate": 26.72,
+              "ci_lo": 23.0,
+              "ci_hi": 30.76,
+              "n": 2500
+            },
+            "held_out": {
+              "rate": 18.84,
+              "ci_lo": 15.16,
+              "ci_hi": 22.840999999999987,
+              "n": 2500
+            },
+            "near": {
+              "rate": 8.96,
+              "ci_lo": 6.08,
+              "ci_hi": 12.36,
+              "n": 2500
+            },
+            "middle": {
+              "rate": 6.08,
+              "ci_lo": 3.44,
+              "ci_hi": 9.12,
+              "n": 2500
+            },
+            "far": {
+              "rate": 5.28,
+              "ci_lo": 2.72,
+              "ci_hi": 8.28,
+              "n": 2500
+            },
+            "new_cameras": {
+              "rate": 6.773333333333333,
+              "ci_lo": 4.173333333333333,
+              "ci_hi": 9.813666666666661,
+              "n": 7500
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 25.076923076923077,
+                "ci_lo": 20.153846153846153,
+                "ci_hi": 30.465384615384558,
+                "n": 650
+              },
+              "azimuth": {
+                "rate": 14.307692307692308,
+                "ci_lo": 10.307692307692308,
+                "ci_hi": 18.923076923076923,
+                "n": 650
+              },
+              "elevation": {
+                "rate": 61.5,
+                "ci_lo": 54.333333333333336,
+                "ci_hi": 68.33749999999993,
+                "n": 600
+              },
+              "rotation": {
+                "rate": 7.166666666666667,
+                "ci_lo": 4.166666666666667,
+                "ci_hi": 10.666666666666666,
+                "n": 600
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 11.076923076923077,
+                "ci_lo": 5.846153846153846,
+                "ci_hi": 17.23076923076923,
+                "n": 650
+              },
+              "azimuth": {
+                "rate": 8.307692307692308,
+                "ci_lo": 3.5384615384615383,
+                "ci_hi": 13.846153846153847,
+                "n": 650
+              },
+              "elevation": {
+                "rate": 55.5,
+                "ci_lo": 47.666666666666664,
+                "ci_hi": 63.166666666666664,
+                "n": 600
+              },
+              "rotation": {
+                "rate": 2.0,
+                "ci_lo": 0.8333333333333334,
+                "ci_hi": 3.5,
+                "n": 600
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 9.179487179487179,
+                "ci_lo": 4.051282051282051,
+                "ci_hi": 15.58974358974359,
+                "n": 1950
+              },
+              "azimuth": {
+                "rate": 2.051282051282051,
+                "ci_lo": 0.717948717948718,
+                "ci_hi": 3.7948717948717947,
+                "n": 1950
+              },
+              "elevation": {
+                "rate": 14.333333333333334,
+                "ci_lo": 9.88888888888889,
+                "ci_hi": 19.168055555555537,
+                "n": 1800
+              },
+              "rotation": {
+                "rate": 1.7222222222222223,
+                "ci_lo": 0.6666666666666666,
+                "ci_hi": 3.0,
+                "n": 1800
+              }
+            }
+          }
+        },
+        "official_camera_viewpoints": {
+          "rate": 8.44,
+          "ci_lo": 5.88,
+          "ci_hi": 11.4,
+          "n": 2500
+        }
+      },
+      {
+        "model": "OpenWAM-Study Single-System Vanilla + ViewRange SFT",
+        "family": "OpenWAM-Study",
+        "base_weights": "OpenWAM/robotwin_single_system_vanilla",
+        "base_weights_url": "https://huggingface.co/OpenWAM/robotwin_single_system_vanilla",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "ViewRange Multi-View SFT",
+        "submission_track": "Track A (ViewRange SFT)",
+        "file": "full_50x50x6/openwam_study_single_system_vanilla__viewrange_sft.jsonl",
+        "official_file": "official_camera_viewpoints/openwam_study_single_system_vanilla__viewrange_sft.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 50,
+          "n_episodes": 15000,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 90.4,
+              "ci_lo": 86.96,
+              "ci_hi": 93.52,
+              "n": 2500
+            },
+            "training_range": {
+              "rate": 83.44,
+              "ci_lo": 79.32,
+              "ci_hi": 87.24,
+              "n": 2500
+            },
+            "held_out": {
+              "rate": 74.8,
+              "ci_lo": 70.08,
+              "ci_hi": 79.32,
+              "n": 2500
+            },
+            "near": {
+              "rate": 34.8,
+              "ci_lo": 29.199,
+              "ci_hi": 40.880999999999986,
+              "n": 2500
+            },
+            "middle": {
+              "rate": 12.92,
+              "ci_lo": 8.64,
+              "ci_hi": 17.92,
+              "n": 2500
+            },
+            "far": {
+              "rate": 7.76,
+              "ci_lo": 4.559,
+              "ci_hi": 11.72,
+              "n": 2500
+            },
+            "new_cameras": {
+              "rate": 18.493333333333332,
+              "ci_lo": 14.36,
+              "ci_hi": 23.226666666666667,
+              "n": 7500
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 88.3076923076923,
+                "ci_lo": 84.0,
+                "ci_hi": 92.15384615384616,
+                "n": 650
+              },
+              "azimuth": {
+                "rate": 76.61538461538461,
+                "ci_lo": 71.38461538461539,
+                "ci_hi": 81.84615384615384,
+                "n": 650
+              },
+              "elevation": {
+                "rate": 90.0,
+                "ci_lo": 85.33333333333333,
+                "ci_hi": 94.16666666666667,
+                "n": 600
+              },
+              "rotation": {
+                "rate": 79.0,
+                "ci_lo": 74.0,
+                "ci_hi": 83.83333333333333,
+                "n": 600
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 53.53846153846154,
+                "ci_lo": 46.30769230769231,
+                "ci_hi": 60.92307692307692,
+                "n": 650
+              },
+              "azimuth": {
+                "rate": 82.92307692307692,
+                "ci_lo": 78.15384615384616,
+                "ci_hi": 87.38461538461539,
+                "n": 650
+              },
+              "elevation": {
+                "rate": 90.0,
+                "ci_lo": 85.16666666666667,
+                "ci_hi": 94.16666666666667,
+                "n": 600
+              },
+              "rotation": {
+                "rate": 73.83333333333333,
+                "ci_lo": 67.66666666666667,
+                "ci_hi": 79.83333333333333,
+                "n": 600
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 17.794871794871796,
+                "ci_lo": 13.897435897435898,
+                "ci_hi": 22.358974358974358,
+                "n": 1950
+              },
+              "azimuth": {
+                "rate": 18.205128205128204,
+                "ci_lo": 13.333333333333334,
+                "ci_hi": 23.692307692307693,
+                "n": 1950
+              },
+              "elevation": {
+                "rate": 9.722222222222221,
+                "ci_lo": 5.888888888888889,
+                "ci_hi": 14.555555555555555,
+                "n": 1800
+              },
+              "rotation": {
+                "rate": 28.333333333333332,
+                "ci_lo": 22.11111111111111,
+                "ci_hi": 34.94444444444444,
+                "n": 1800
+              }
+            }
+          }
+        },
+        "official_camera_viewpoints": {
+          "rate": 49.72,
+          "ci_lo": 43.92,
+          "ci_hi": 55.640999999999984,
+          "n": 2500
+        }
+      },
+      {
+        "model": "OpenWAM-Study Dual-System IDM",
+        "family": "OpenWAM-Study",
+        "base_weights": "OpenWAM/robotwin_dual_system_idm",
+        "base_weights_url": "https://huggingface.co/OpenWAM/robotwin_dual_system_idm",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "full_50x50x6/openwam_study_dual_system_idm__official.jsonl",
+        "official_file": "official_camera_viewpoints/openwam_study_dual_system_idm__official.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 50,
+          "n_episodes": 15000,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 86.64,
+              "ci_lo": 81.48,
+              "ci_hi": 90.92,
+              "n": 2500
+            },
+            "training_range": {
+              "rate": 30.08,
+              "ci_lo": 26.0,
+              "ci_hi": 34.52,
+              "n": 2500
+            },
+            "held_out": {
+              "rate": 19.84,
+              "ci_lo": 15.96,
+              "ci_hi": 24.2,
+              "n": 2500
+            },
+            "near": {
+              "rate": 10.68,
+              "ci_lo": 7.8,
+              "ci_hi": 13.92,
+              "n": 2500
+            },
+            "middle": {
+              "rate": 6.68,
+              "ci_lo": 3.88,
+              "ci_hi": 9.84,
+              "n": 2500
+            },
+            "far": {
+              "rate": 4.6,
+              "ci_lo": 2.32,
+              "ci_hi": 7.28,
+              "n": 2500
+            },
+            "new_cameras": {
+              "rate": 7.32,
+              "ci_lo": 4.746666666666667,
+              "ci_hi": 10.293666666666661,
+              "n": 7500
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 28.76923076923077,
+                "ci_lo": 23.23076923076923,
+                "ci_hi": 34.76923076923077,
+                "n": 650
+              },
+              "azimuth": {
+                "rate": 16.0,
+                "ci_lo": 11.846153846153847,
+                "ci_hi": 20.615384615384617,
+                "n": 650
+              },
+              "elevation": {
+                "rate": 67.16666666666667,
+                "ci_lo": 59.5,
+                "ci_hi": 74.66666666666667,
+                "n": 600
+              },
+              "rotation": {
+                "rate": 9.666666666666666,
+                "ci_lo": 5.666666666666667,
+                "ci_hi": 14.333333333333334,
+                "n": 600
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 9.846153846153847,
+                "ci_lo": 4.461538461538462,
+                "ci_hi": 16.307692307692307,
+                "n": 650
+              },
+              "azimuth": {
+                "rate": 8.461538461538462,
+                "ci_lo": 3.6923076923076925,
+                "ci_hi": 14.153846153846153,
+                "n": 650
+              },
+              "elevation": {
+                "rate": 59.666666666666664,
+                "ci_lo": 52.0,
+                "ci_hi": 67.5,
+                "n": 600
+              },
+              "rotation": {
+                "rate": 3.1666666666666665,
+                "ci_lo": 1.6666666666666667,
+                "ci_hi": 5.0,
+                "n": 600
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 7.487179487179487,
+                "ci_lo": 2.8205128205128207,
+                "ci_hi": 13.179487179487179,
+                "n": 1950
+              },
+              "azimuth": {
+                "rate": 1.7435897435897436,
+                "ci_lo": 0.5641025641025641,
+                "ci_hi": 3.230769230769231,
+                "n": 1950
+              },
+              "elevation": {
+                "rate": 19.27777777777778,
+                "ci_lo": 13.833333333333334,
+                "ci_hi": 25.22361111111109,
+                "n": 1800
+              },
+              "rotation": {
+                "rate": 1.2222222222222223,
+                "ci_lo": 0.4444444444444444,
+                "ci_hi": 2.1666666666666665,
+                "n": 1800
+              }
+            }
+          }
+        },
+        "official_camera_viewpoints": {
+          "rate": 10.24,
+          "ci_lo": 6.92,
+          "ci_hi": 14.04,
+          "n": 2500
+        }
+      },
+      {
+        "model": "OpenWAM-Study Dual-System IDM + ViewRange SFT",
+        "family": "OpenWAM-Study",
+        "base_weights": "OpenWAM/robotwin_dual_system_idm",
+        "base_weights_url": "https://huggingface.co/OpenWAM/robotwin_dual_system_idm",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "ViewRange Multi-View SFT",
+        "submission_track": "Track A (ViewRange SFT)",
+        "file": "full_50x50x6/openwam_study_dual_system_idm__viewrange_sft.jsonl",
+        "official_file": "official_camera_viewpoints/openwam_study_dual_system_idm__viewrange_sft.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 50,
+          "n_episodes": 15000,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 90.08,
+              "ci_lo": 86.96,
+              "ci_hi": 92.88,
+              "n": 2500
+            },
+            "training_range": {
+              "rate": 85.48,
+              "ci_lo": 81.92,
+              "ci_hi": 88.8,
+              "n": 2500
+            },
+            "held_out": {
+              "rate": 80.24,
+              "ci_lo": 76.12,
+              "ci_hi": 84.16,
+              "n": 2500
+            },
+            "near": {
+              "rate": 45.08,
+              "ci_lo": 39.52,
+              "ci_hi": 50.92,
+              "n": 2500
+            },
+            "middle": {
+              "rate": 20.68,
+              "ci_lo": 15.28,
+              "ci_hi": 26.68,
+              "n": 2500
+            },
+            "far": {
+              "rate": 11.96,
+              "ci_lo": 7.72,
+              "ci_hi": 17.04,
+              "n": 2500
+            },
+            "new_cameras": {
+              "rate": 25.906666666666666,
+              "ci_lo": 21.08,
+              "ci_hi": 31.32,
+              "n": 7500
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 87.6923076923077,
+                "ci_lo": 83.38076923076923,
+                "ci_hi": 91.84615384615384,
+                "n": 650
+              },
+              "azimuth": {
+                "rate": 80.92307692307692,
+                "ci_lo": 76.15384615384616,
+                "ci_hi": 85.38461538461539,
+                "n": 650
+              },
+              "elevation": {
+                "rate": 90.5,
+                "ci_lo": 85.66666666666667,
+                "ci_hi": 94.5,
+                "n": 600
+              },
+              "rotation": {
+                "rate": 83.0,
+                "ci_lo": 78.66666666666667,
+                "ci_hi": 87.16666666666667,
+                "n": 600
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 69.38461538461539,
+                "ci_lo": 62.46153846153846,
+                "ci_hi": 75.84615384615384,
+                "n": 650
+              },
+              "azimuth": {
+                "rate": 83.84615384615384,
+                "ci_lo": 79.53846153846153,
+                "ci_hi": 88.0,
+                "n": 650
+              },
+              "elevation": {
+                "rate": 89.33333333333333,
+                "ci_lo": 84.66666666666667,
+                "ci_hi": 93.33333333333333,
+                "n": 600
+              },
+              "rotation": {
+                "rate": 79.0,
+                "ci_lo": 74.0,
+                "ci_hi": 83.83333333333333,
+                "n": 600
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 21.794871794871796,
+                "ci_lo": 17.28205128205128,
+                "ci_hi": 27.076923076923077,
+                "n": 1950
+              },
+              "azimuth": {
+                "rate": 24.871794871794872,
+                "ci_lo": 19.025641025641026,
+                "ci_hi": 31.232051282051263,
+                "n": 1950
+              },
+              "elevation": {
+                "rate": 18.666666666666668,
+                "ci_lo": 13.277777777777779,
+                "ci_hi": 24.944444444444443,
+                "n": 1800
+              },
+              "rotation": {
+                "rate": 38.72222222222222,
+                "ci_lo": 32.5,
+                "ci_hi": 45.27777777777778,
+                "n": 1800
+              }
+            }
+          }
+        },
+        "official_camera_viewpoints": {
+          "rate": 60.96,
+          "ci_lo": 54.88,
+          "ci_hi": 67.12,
+          "n": 2500
+        }
+      },
+      {
+        "model": "LingBot-VA (RoboTwin)",
+        "family": "LingBot-VA",
+        "base_weights": "robbyant/lingbot-va-posttrain-robotwin",
+        "base_weights_url": "https://huggingface.co/robbyant/lingbot-va-posttrain-robotwin",
+        "code_url": "https://github.com/Robbyant/lingbot-va",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "full_50x50x6/lingbot_va_robotwin__official.jsonl",
+        "official_file": "official_camera_viewpoints/lingbot_va_robotwin__official.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 50,
+          "n_episodes": 15000,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 90.56,
+              "ci_lo": 85.88,
+              "ci_hi": 94.32,
+              "n": 2500
+            },
+            "training_range": {
+              "rate": 46.24,
+              "ci_lo": 41.84,
+              "ci_hi": 51.0,
+              "n": 2500
+            },
+            "held_out": {
+              "rate": 34.44,
+              "ci_lo": 29.32,
+              "ci_hi": 40.08,
+              "n": 2500
+            },
+            "near": {
+              "rate": 22.36,
+              "ci_lo": 19.04,
+              "ci_hi": 26.08,
+              "n": 2500
+            },
+            "middle": {
+              "rate": 16.96,
+              "ci_lo": 13.32,
+              "ci_hi": 20.88,
+              "n": 2500
+            },
+            "far": {
+              "rate": 12.48,
+              "ci_lo": 8.84,
+              "ci_hi": 16.52,
+              "n": 2500
+            },
+            "new_cameras": {
+              "rate": 17.266666666666666,
+              "ci_lo": 13.8,
+              "ci_hi": 21.066666666666666,
+              "n": 7500
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 46.76923076923077,
+                "ci_lo": 40.76923076923077,
+                "ci_hi": 53.38461538461539,
+                "n": 650
+              },
+              "azimuth": {
+                "rate": 27.384615384615383,
+                "ci_lo": 21.23076923076923,
+                "ci_hi": 34.15384615384615,
+                "n": 650
+              },
+              "elevation": {
+                "rate": 88.33333333333333,
+                "ci_lo": 83.5,
+                "ci_hi": 92.5,
+                "n": 600
+              },
+              "rotation": {
+                "rate": 24.0,
+                "ci_lo": 17.833333333333332,
+                "ci_hi": 30.5,
+                "n": 600
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 23.846153846153847,
+                "ci_lo": 16.0,
+                "ci_hi": 32.30769230769231,
+                "n": 650
+              },
+              "azimuth": {
+                "rate": 18.307692307692307,
+                "ci_lo": 11.076923076923077,
+                "ci_hi": 26.615384615384617,
+                "n": 650
+              },
+              "elevation": {
+                "rate": 87.16666666666667,
+                "ci_lo": 81.0,
+                "ci_hi": 92.16666666666667,
+                "n": 600
+              },
+              "rotation": {
+                "rate": 10.666666666666666,
+                "ci_lo": 6.166666666666667,
+                "ci_hi": 15.666666666666666,
+                "n": 600
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 10.102564102564102,
+                "ci_lo": 5.0256410256410255,
+                "ci_hi": 16.0,
+                "n": 1950
+              },
+              "azimuth": {
+                "rate": 4.3076923076923075,
+                "ci_lo": 1.8461538461538463,
+                "ci_hi": 7.230769230769231,
+                "n": 1950
+              },
+              "elevation": {
+                "rate": 52.27777777777778,
+                "ci_lo": 44.833333333333336,
+                "ci_hi": 60.0,
+                "n": 1800
+              },
+              "rotation": {
+                "rate": 4.055555555555555,
+                "ci_lo": 1.7777777777777777,
+                "ci_hi": 6.944444444444445,
+                "n": 1800
+              }
+            }
+          }
+        },
+        "official_camera_viewpoints": {
+          "rate": 26.0,
+          "ci_lo": 20.24,
+          "ci_hi": 32.08099999999998,
+          "n": 2500
+        }
+      },
+      {
+        "model": "LingBot-VA (RoboTwin) + ViewRange SFT",
+        "family": "LingBot-VA",
+        "base_weights": "robbyant/lingbot-va-posttrain-robotwin",
+        "base_weights_url": "https://huggingface.co/robbyant/lingbot-va-posttrain-robotwin",
+        "code_url": "https://github.com/Robbyant/lingbot-va",
+        "training_regime": "ViewRange Multi-View SFT",
+        "submission_track": "Track A (ViewRange SFT)",
+        "file": "full_50x50x6/lingbot_va_robotwin__viewrange_sft.jsonl",
+        "official_file": "official_camera_viewpoints/lingbot_va_robotwin__viewrange_sft.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 50,
+          "n_episodes": 15000,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 80.36,
+              "ci_lo": 75.08,
+              "ci_hi": 85.32,
+              "n": 2500
+            },
+            "training_range": {
+              "rate": 76.96,
+              "ci_lo": 71.72,
+              "ci_hi": 82.0,
+              "n": 2500
+            },
+            "held_out": {
+              "rate": 75.88,
+              "ci_lo": 70.2,
+              "ci_hi": 81.24,
+              "n": 2500
+            },
+            "near": {
+              "rate": 56.44,
+              "ci_lo": 49.76,
+              "ci_hi": 63.32,
+              "n": 2500
+            },
+            "middle": {
+              "rate": 37.12,
+              "ci_lo": 30.12,
+              "ci_hi": 44.52099999999999,
+              "n": 2500
+            },
+            "far": {
+              "rate": 26.08,
+              "ci_lo": 20.12,
+              "ci_hi": 32.600999999999985,
+              "n": 2500
+            },
+            "new_cameras": {
+              "rate": 39.88,
+              "ci_lo": 33.493,
+              "ci_hi": 46.587333333333326,
+              "n": 7500
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 78.15384615384616,
+                "ci_lo": 71.53846153846153,
+                "ci_hi": 84.15384615384616,
+                "n": 650
+              },
+              "azimuth": {
+                "rate": 70.92307692307692,
+                "ci_lo": 64.46153846153847,
+                "ci_hi": 77.23076923076923,
+                "n": 650
+              },
+              "elevation": {
+                "rate": 80.16666666666667,
+                "ci_lo": 74.5,
+                "ci_hi": 85.5041666666666,
+                "n": 600
+              },
+              "rotation": {
+                "rate": 79.0,
+                "ci_lo": 73.83333333333333,
+                "ci_hi": 83.83333333333333,
+                "n": 600
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 75.84615384615384,
+                "ci_lo": 69.23076923076923,
+                "ci_hi": 82.0,
+                "n": 650
+              },
+              "azimuth": {
+                "rate": 75.38461538461539,
+                "ci_lo": 68.76923076923077,
+                "ci_hi": 81.6923076923077,
+                "n": 650
+              },
+              "elevation": {
+                "rate": 81.33333333333333,
+                "ci_lo": 75.66666666666667,
+                "ci_hi": 86.66666666666667,
+                "n": 600
+              },
+              "rotation": {
+                "rate": 71.0,
+                "ci_lo": 64.83333333333333,
+                "ci_hi": 77.0,
+                "n": 600
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 41.43589743589744,
+                "ci_lo": 34.35897435897436,
+                "ci_hi": 49.02564102564103,
+                "n": 1950
+              },
+              "azimuth": {
+                "rate": 25.23076923076923,
+                "ci_lo": 18.974358974358974,
+                "ci_hi": 32.05128205128205,
+                "n": 1950
+              },
+              "elevation": {
+                "rate": 49.0,
+                "ci_lo": 41.611111111111114,
+                "ci_hi": 56.77777777777778,
+                "n": 1800
+              },
+              "rotation": {
+                "rate": 44.94444444444444,
+                "ci_lo": 38.27777777777778,
+                "ci_hi": 51.72222222222222,
+                "n": 1800
+              }
+            }
+          }
+        },
+        "official_camera_viewpoints": {
+          "rate": 60.76,
+          "ci_lo": 54.159,
+          "ci_hi": 67.44,
+          "n": 2500
+        }
+      }
+    ],
+    "paired_viewrange_sft_minus_official": {
+      "OpenWAM-Alpha-Sim-RoboTwin-Full": {
+        "mode": "viewrange",
+        "label_a": "Official Checkpoint",
+        "label_b": "ViewRange SFT",
+        "n_tasks": 50,
+        "n_episodes": 15000,
+        "n_bootstrap": 10000,
+        "seed": 0,
+        "groups": {
+          "normal": {
+            "rate_a": 92.76,
+            "rate_b": 90.6,
+            "diff_pp": -2.16,
+            "ci_lo": -4.2,
+            "ci_hi": -0.32,
+            "n": 2500
+          },
+          "training_range": {
+            "rate_a": 45.68,
+            "rate_b": 88.24,
+            "diff_pp": 42.56,
+            "ci_lo": 38.6,
+            "ci_hi": 46.36,
+            "n": 2500
+          },
+          "held_out": {
+            "rate_a": 32.12,
+            "rate_b": 76.28,
+            "diff_pp": 44.16,
+            "ci_lo": 40.12,
+            "ci_hi": 48.04,
+            "n": 2500
+          },
+          "near": {
+            "rate_a": 20.64,
+            "rate_b": 52.24,
+            "diff_pp": 31.6,
+            "ci_lo": 27.52,
+            "ci_hi": 35.84,
+            "n": 2500
+          },
+          "middle": {
+            "rate_a": 14.72,
+            "rate_b": 24.64,
+            "diff_pp": 9.92,
+            "ci_lo": 6.6,
+            "ci_hi": 13.44,
+            "n": 2500
+          },
+          "far": {
+            "rate_a": 9.88,
+            "rate_b": 16.52,
+            "diff_pp": 6.64,
+            "ci_lo": 4.08,
+            "ci_hi": 9.36,
+            "n": 2500
+          },
+          "new_cameras": {
+            "rate_a": 15.08,
+            "rate_b": 31.133333333333333,
+            "diff_pp": 16.053333333333335,
+            "ci_lo": 13.346666666666666,
+            "ci_hi": 18.92,
+            "n": 7500
+          }
+        },
+        "axes": {
+          "training_range": {
+            "distance": {
+              "rate_a": 45.84615384615385,
+              "rate_b": 89.38461538461539,
+              "diff_pp": 43.53846153846154,
+              "ci_lo": 37.23076923076923,
+              "ci_hi": 50.0,
+              "n": 650
+            },
+            "azimuth": {
+              "rate_a": 27.846153846153847,
+              "rate_b": 86.46153846153847,
+              "diff_pp": 58.61538461538461,
+              "ci_lo": 52.30769230769231,
+              "ci_hi": 64.61538461538461,
+              "n": 650
+            },
+            "elevation": {
+              "rate_a": 86.66666666666667,
+              "rate_b": 89.5,
+              "diff_pp": 2.8333333333333335,
+              "ci_lo": -0.3333333333333333,
+              "ci_hi": 6.0,
+              "n": 600
+            },
+            "rotation": {
+              "rate_a": 23.833333333333332,
+              "rate_b": 87.66666666666667,
+              "diff_pp": 63.833333333333336,
+              "ci_lo": 57.666666666666664,
+              "ci_hi": 70.0,
+              "n": 600
+            }
+          },
+          "held_out": {
+            "distance": {
+              "rate_a": 23.076923076923077,
+              "rate_b": 44.76923076923077,
+              "diff_pp": 21.692307692307693,
+              "ci_lo": 14.461538461538462,
+              "ci_hi": 28.615384615384617,
+              "n": 650
+            },
+            "azimuth": {
+              "rate_a": 16.923076923076923,
+              "rate_b": 88.3076923076923,
+              "diff_pp": 71.38461538461539,
+              "ci_lo": 63.53846153846154,
+              "ci_hi": 78.46538461538456,
+              "n": 650
+            },
+            "elevation": {
+              "rate_a": 83.66666666666667,
+              "rate_b": 90.5,
+              "diff_pp": 6.833333333333333,
+              "ci_lo": 2.8333333333333335,
+              "ci_hi": 11.166666666666666,
+              "n": 600
+            },
+            "rotation": {
+              "rate_a": 6.833333333333333,
+              "rate_b": 83.16666666666667,
+              "diff_pp": 76.33333333333333,
+              "ci_lo": 71.16666666666667,
+              "ci_hi": 81.33333333333333,
+              "n": 600
+            }
+          },
+          "new_cameras": {
+            "distance": {
+              "rate_a": 13.282051282051283,
+              "rate_b": 24.307692307692307,
+              "diff_pp": 11.025641025641026,
+              "ci_lo": 5.282051282051282,
+              "ci_hi": 16.05128205128205,
+              "n": 1950
+            },
+            "azimuth": {
+              "rate_a": 3.8461538461538463,
+              "rate_b": 30.358974358974358,
+              "diff_pp": 26.512820512820515,
+              "ci_lo": 21.384615384615383,
+              "ci_hi": 32.0,
+              "n": 1950
+            },
+            "elevation": {
+              "rate_a": 41.72222222222222,
+              "rate_b": 22.72222222222222,
+              "diff_pp": -19.0,
+              "ci_lo": -24.61111111111111,
+              "ci_hi": -13.333333333333334,
+              "n": 1800
+            },
+            "rotation": {
+              "rate_a": 2.5555555555555554,
+              "rate_b": 47.77777777777778,
+              "diff_pp": 45.22222222222222,
+              "ci_lo": 39.77777777777778,
+              "ci_hi": 50.77777777777778,
+              "n": 1800
+            }
+          }
+        }
+      },
+      "OpenWAM-Study Single-System Vanilla": {
+        "mode": "viewrange",
+        "label_a": "Official Checkpoint",
+        "label_b": "ViewRange SFT",
+        "n_tasks": 50,
+        "n_episodes": 15000,
+        "n_bootstrap": 10000,
+        "seed": 0,
+        "groups": {
+          "normal": {
+            "rate_a": 84.64,
+            "rate_b": 90.4,
+            "diff_pp": 5.76,
+            "ci_lo": 3.04,
+            "ci_hi": 8.92,
+            "n": 2500
+          },
+          "training_range": {
+            "rate_a": 26.72,
+            "rate_b": 83.44,
+            "diff_pp": 56.72,
+            "ci_lo": 53.0,
+            "ci_hi": 60.28,
+            "n": 2500
+          },
+          "held_out": {
+            "rate_a": 18.84,
+            "rate_b": 74.8,
+            "diff_pp": 55.96,
+            "ci_lo": 51.559000000000005,
+            "ci_hi": 60.16,
+            "n": 2500
+          },
+          "near": {
+            "rate_a": 8.96,
+            "rate_b": 34.8,
+            "diff_pp": 25.84,
+            "ci_lo": 21.88,
+            "ci_hi": 29.88,
+            "n": 2500
+          },
+          "middle": {
+            "rate_a": 6.08,
+            "rate_b": 12.92,
+            "diff_pp": 6.84,
+            "ci_lo": 3.88,
+            "ci_hi": 10.120999999999984,
+            "n": 2500
+          },
+          "far": {
+            "rate_a": 5.28,
+            "rate_b": 7.76,
+            "diff_pp": 2.48,
+            "ci_lo": 0.12,
+            "ci_hi": 5.0,
+            "n": 2500
+          },
+          "new_cameras": {
+            "rate_a": 6.773333333333333,
+            "rate_b": 18.493333333333332,
+            "diff_pp": 11.72,
+            "ci_lo": 9.04,
+            "ci_hi": 14.6,
+            "n": 7500
+          }
+        },
+        "axes": {
+          "training_range": {
+            "distance": {
+              "rate_a": 25.076923076923077,
+              "rate_b": 88.3076923076923,
+              "diff_pp": 63.23076923076923,
+              "ci_lo": 57.38461538461539,
+              "ci_hi": 68.61538461538461,
+              "n": 650
+            },
+            "azimuth": {
+              "rate_a": 14.307692307692308,
+              "rate_b": 76.61538461538461,
+              "diff_pp": 62.30769230769231,
+              "ci_lo": 57.07692307692308,
+              "ci_hi": 67.38461538461539,
+              "n": 650
+            },
+            "elevation": {
+              "rate_a": 61.5,
+              "rate_b": 90.0,
+              "diff_pp": 28.5,
+              "ci_lo": 22.833333333333332,
+              "ci_hi": 34.33749999999994,
+              "n": 600
+            },
+            "rotation": {
+              "rate_a": 7.166666666666667,
+              "rate_b": 79.0,
+              "diff_pp": 71.83333333333333,
+              "ci_lo": 66.83333333333333,
+              "ci_hi": 76.66666666666667,
+              "n": 600
+            }
+          },
+          "held_out": {
+            "distance": {
+              "rate_a": 11.076923076923077,
+              "rate_b": 53.53846153846154,
+              "diff_pp": 42.46153846153846,
+              "ci_lo": 34.46153846153846,
+              "ci_hi": 50.30769230769231,
+              "n": 650
+            },
+            "azimuth": {
+              "rate_a": 8.307692307692308,
+              "rate_b": 82.92307692307692,
+              "diff_pp": 74.61538461538461,
+              "ci_lo": 68.3076923076923,
+              "ci_hi": 80.3076923076923,
+              "n": 650
+            },
+            "elevation": {
+              "rate_a": 55.5,
+              "rate_b": 90.0,
+              "diff_pp": 34.5,
+              "ci_lo": 27.5,
+              "ci_hi": 41.833333333333336,
+              "n": 600
+            },
+            "rotation": {
+              "rate_a": 2.0,
+              "rate_b": 73.83333333333333,
+              "diff_pp": 71.83333333333333,
+              "ci_lo": 65.66666666666667,
+              "ci_hi": 77.66666666666667,
+              "n": 600
+            }
+          },
+          "new_cameras": {
+            "distance": {
+              "rate_a": 9.179487179487179,
+              "rate_b": 17.794871794871796,
+              "diff_pp": 8.615384615384615,
+              "ci_lo": 3.230769230769231,
+              "ci_hi": 12.871794871794872,
+              "n": 1950
+            },
+            "azimuth": {
+              "rate_a": 2.051282051282051,
+              "rate_b": 18.205128205128204,
+              "diff_pp": 16.153846153846153,
+              "ci_lo": 11.846153846153847,
+              "ci_hi": 20.82051282051282,
+              "n": 1950
+            },
+            "elevation": {
+              "rate_a": 14.333333333333334,
+              "rate_b": 9.722222222222221,
+              "diff_pp": -4.611111111111111,
+              "ci_lo": -8.445833333333333,
+              "ci_hi": -1.1111111111111112,
+              "n": 1800
+            },
+            "rotation": {
+              "rate_a": 1.7222222222222223,
+              "rate_b": 28.333333333333332,
+              "diff_pp": 26.61111111111111,
+              "ci_lo": 20.944444444444443,
+              "ci_hi": 32.55555555555556,
+              "n": 1800
+            }
+          }
+        }
+      },
+      "OpenWAM-Study Dual-System IDM": {
+        "mode": "viewrange",
+        "label_a": "Official Checkpoint",
+        "label_b": "ViewRange SFT",
+        "n_tasks": 50,
+        "n_episodes": 15000,
+        "n_bootstrap": 10000,
+        "seed": 0,
+        "groups": {
+          "normal": {
+            "rate_a": 86.64,
+            "rate_b": 90.08,
+            "diff_pp": 3.44,
+            "ci_lo": 0.32,
+            "ci_hi": 7.2,
+            "n": 2500
+          },
+          "training_range": {
+            "rate_a": 30.08,
+            "rate_b": 85.48,
+            "diff_pp": 55.4,
+            "ci_lo": 51.84,
+            "ci_hi": 58.68,
+            "n": 2500
+          },
+          "held_out": {
+            "rate_a": 19.84,
+            "rate_b": 80.24,
+            "diff_pp": 60.4,
+            "ci_lo": 56.6,
+            "ci_hi": 64.04,
+            "n": 2500
+          },
+          "near": {
+            "rate_a": 10.68,
+            "rate_b": 45.08,
+            "diff_pp": 34.4,
+            "ci_lo": 30.28,
+            "ci_hi": 38.72,
+            "n": 2500
+          },
+          "middle": {
+            "rate_a": 6.68,
+            "rate_b": 20.68,
+            "diff_pp": 14.0,
+            "ci_lo": 10.2,
+            "ci_hi": 18.04,
+            "n": 2500
+          },
+          "far": {
+            "rate_a": 4.6,
+            "rate_b": 11.96,
+            "diff_pp": 7.36,
+            "ci_lo": 4.4,
+            "ci_hi": 10.64,
+            "n": 2500
+          },
+          "new_cameras": {
+            "rate_a": 7.32,
+            "rate_b": 25.906666666666666,
+            "diff_pp": 18.586666666666666,
+            "ci_lo": 15.293333333333333,
+            "ci_hi": 22.08,
+            "n": 7500
+          }
+        },
+        "axes": {
+          "training_range": {
+            "distance": {
+              "rate_a": 28.76923076923077,
+              "rate_b": 87.6923076923077,
+              "diff_pp": 58.92307692307692,
+              "ci_lo": 52.92307692307692,
+              "ci_hi": 64.46153846153847,
+              "n": 650
+            },
+            "azimuth": {
+              "rate_a": 16.0,
+              "rate_b": 80.92307692307692,
+              "diff_pp": 64.92307692307692,
+              "ci_lo": 59.688461538461546,
+              "ci_hi": 70.3076923076923,
+              "n": 650
+            },
+            "elevation": {
+              "rate_a": 67.16666666666667,
+              "rate_b": 90.5,
+              "diff_pp": 23.333333333333332,
+              "ci_lo": 16.833333333333332,
+              "ci_hi": 30.166666666666668,
+              "n": 600
+            },
+            "rotation": {
+              "rate_a": 9.666666666666666,
+              "rate_b": 83.0,
+              "diff_pp": 73.33333333333333,
+              "ci_lo": 68.0,
+              "ci_hi": 78.33333333333333,
+              "n": 600
+            }
+          },
+          "held_out": {
+            "distance": {
+              "rate_a": 9.846153846153847,
+              "rate_b": 69.38461538461539,
+              "diff_pp": 59.53846153846154,
+              "ci_lo": 52.15384615384615,
+              "ci_hi": 66.76923076923077,
+              "n": 650
+            },
+            "azimuth": {
+              "rate_a": 8.461538461538462,
+              "rate_b": 83.84615384615384,
+              "diff_pp": 75.38461538461539,
+              "ci_lo": 68.92307692307692,
+              "ci_hi": 81.07692307692308,
+              "n": 650
+            },
+            "elevation": {
+              "rate_a": 59.666666666666664,
+              "rate_b": 89.33333333333333,
+              "diff_pp": 29.666666666666668,
+              "ci_lo": 22.333333333333332,
+              "ci_hi": 37.333333333333336,
+              "n": 600
+            },
+            "rotation": {
+              "rate_a": 3.1666666666666665,
+              "rate_b": 79.0,
+              "diff_pp": 75.83333333333333,
+              "ci_lo": 71.16666666666667,
+              "ci_hi": 80.33333333333333,
+              "n": 600
+            }
+          },
+          "new_cameras": {
+            "distance": {
+              "rate_a": 7.487179487179487,
+              "rate_b": 21.794871794871796,
+              "diff_pp": 14.307692307692308,
+              "ci_lo": 9.179487179487179,
+              "ci_hi": 18.871794871794872,
+              "n": 1950
+            },
+            "azimuth": {
+              "rate_a": 1.7435897435897436,
+              "rate_b": 24.871794871794872,
+              "diff_pp": 23.128205128205128,
+              "ci_lo": 17.897435897435898,
+              "ci_hi": 28.666666666666668,
+              "n": 1950
+            },
+            "elevation": {
+              "rate_a": 19.27777777777778,
+              "rate_b": 18.666666666666668,
+              "diff_pp": -0.6111111111111112,
+              "ci_lo": -5.055555555555555,
+              "ci_hi": 3.4444444444444446,
+              "n": 1800
+            },
+            "rotation": {
+              "rate_a": 1.2222222222222223,
+              "rate_b": 38.72222222222222,
+              "diff_pp": 37.5,
+              "ci_lo": 31.61111111111111,
+              "ci_hi": 43.66805555555553,
+              "n": 1800
+            }
+          }
+        }
+      },
+      "LingBot-VA (RoboTwin)": {
+        "mode": "viewrange",
+        "label_a": "Official Checkpoint",
+        "label_b": "ViewRange SFT",
+        "n_tasks": 50,
+        "n_episodes": 15000,
+        "n_bootstrap": 10000,
+        "seed": 0,
+        "groups": {
+          "normal": {
+            "rate_a": 90.56,
+            "rate_b": 80.36,
+            "diff_pp": -10.2,
+            "ci_lo": -14.24,
+            "ci_hi": -6.52,
+            "n": 2500
+          },
+          "training_range": {
+            "rate_a": 46.24,
+            "rate_b": 76.96,
+            "diff_pp": 30.72,
+            "ci_lo": 26.16,
+            "ci_hi": 35.16,
+            "n": 2500
+          },
+          "held_out": {
+            "rate_a": 34.44,
+            "rate_b": 75.88,
+            "diff_pp": 41.44,
+            "ci_lo": 36.0,
+            "ci_hi": 46.88,
+            "n": 2500
+          },
+          "near": {
+            "rate_a": 22.36,
+            "rate_b": 56.44,
+            "diff_pp": 34.08,
+            "ci_lo": 28.92,
+            "ci_hi": 39.280999999999985,
+            "n": 2500
+          },
+          "middle": {
+            "rate_a": 16.96,
+            "rate_b": 37.12,
+            "diff_pp": 20.16,
+            "ci_lo": 15.44,
+            "ci_hi": 25.12,
+            "n": 2500
+          },
+          "far": {
+            "rate_a": 12.48,
+            "rate_b": 26.08,
+            "diff_pp": 13.6,
+            "ci_lo": 9.96,
+            "ci_hi": 17.36,
+            "n": 2500
+          },
+          "new_cameras": {
+            "rate_a": 17.266666666666666,
+            "rate_b": 39.88,
+            "diff_pp": 22.613333333333333,
+            "ci_lo": 18.426666666666666,
+            "ci_hi": 26.933333333333334,
+            "n": 7500
+          }
+        },
+        "axes": {
+          "training_range": {
+            "distance": {
+              "rate_a": 46.76923076923077,
+              "rate_b": 78.15384615384616,
+              "diff_pp": 31.384615384615383,
+              "ci_lo": 24.46153846153846,
+              "ci_hi": 38.15384615384615,
+              "n": 650
+            },
+            "azimuth": {
+              "rate_a": 27.384615384615383,
+              "rate_b": 70.92307692307692,
+              "diff_pp": 43.53846153846154,
+              "ci_lo": 37.53846153846154,
+              "ci_hi": 49.53846153846154,
+              "n": 650
+            },
+            "elevation": {
+              "rate_a": 88.33333333333333,
+              "rate_b": 80.16666666666667,
+              "diff_pp": -8.166666666666666,
+              "ci_lo": -12.333333333333334,
+              "ci_hi": -4.166666666666667,
+              "n": 600
+            },
+            "rotation": {
+              "rate_a": 24.0,
+              "rate_b": 79.0,
+              "diff_pp": 55.0,
+              "ci_lo": 48.0,
+              "ci_hi": 61.5,
+              "n": 600
+            }
+          },
+          "held_out": {
+            "distance": {
+              "rate_a": 23.846153846153847,
+              "rate_b": 75.84615384615384,
+              "diff_pp": 52.0,
+              "ci_lo": 43.23076923076923,
+              "ci_hi": 60.46153846153846,
+              "n": 650
+            },
+            "azimuth": {
+              "rate_a": 18.307692307692307,
+              "rate_b": 75.38461538461539,
+              "diff_pp": 57.07692307692308,
+              "ci_lo": 47.69230769230769,
+              "ci_hi": 66.15384615384616,
+              "n": 650
+            },
+            "elevation": {
+              "rate_a": 87.16666666666667,
+              "rate_b": 81.33333333333333,
+              "diff_pp": -5.833333333333333,
+              "ci_lo": -10.0,
+              "ci_hi": -1.6666666666666667,
+              "n": 600
+            },
+            "rotation": {
+              "rate_a": 10.666666666666666,
+              "rate_b": 71.0,
+              "diff_pp": 60.333333333333336,
+              "ci_lo": 54.5,
+              "ci_hi": 66.0,
+              "n": 600
+            }
+          },
+          "new_cameras": {
+            "distance": {
+              "rate_a": 10.102564102564102,
+              "rate_b": 41.43589743589744,
+              "diff_pp": 31.333333333333332,
+              "ci_lo": 24.46025641025641,
+              "ci_hi": 38.256410256410255,
+              "n": 1950
+            },
+            "azimuth": {
+              "rate_a": 4.3076923076923075,
+              "rate_b": 25.23076923076923,
+              "diff_pp": 20.923076923076923,
+              "ci_lo": 15.742307692307692,
+              "ci_hi": 26.512820512820515,
+              "n": 1950
+            },
+            "elevation": {
+              "rate_a": 52.27777777777778,
+              "rate_b": 49.0,
+              "diff_pp": -3.2777777777777777,
+              "ci_lo": -6.5,
+              "ci_hi": -0.16666666666666666,
+              "n": 1800
+            },
+            "rotation": {
+              "rate_a": 4.055555555555555,
+              "rate_b": 44.94444444444444,
+              "diff_pp": 40.888888888888886,
+              "ci_lo": 34.333333333333336,
+              "ci_hi": 47.27777777777778,
+              "n": 1800
+            }
+          }
+        }
+      }
+    }
+  },
+  "compact_tier": {
+    "models": [
+      {
+        "category": "ViewRange SFT Baseline",
+        "model": "LingBot-VA (RoboTwin) + ViewRange SFT",
+        "base_weights": "robbyant/lingbot-va-posttrain-robotwin",
+        "base_weights_url": "https://huggingface.co/robbyant/lingbot-va-posttrain-robotwin",
+        "code_url": "https://github.com/Robbyant/lingbot-va",
+        "training_regime": "ViewRange Multi-View SFT",
+        "submission_track": "Track A (ViewRange SFT)",
+        "file": "compact_20x5x6/viewrange_sft__lingbot_va_robotwin.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 71.0,
+              "ci_lo": 55.0,
+              "ci_hi": 85.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 78.0,
+              "ci_lo": 69.0,
+              "ci_hi": 86.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 73.0,
+              "ci_lo": 59.0,
+              "ci_hi": 85.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 57.0,
+              "ci_lo": 42.0,
+              "ci_hi": 72.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 36.0,
+              "ci_lo": 22.0,
+              "ci_hi": 51.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 26.0,
+              "ci_lo": 15.0,
+              "ci_hi": 38.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 39.666666666666664,
+              "ci_lo": 28.0,
+              "ci_hi": 52.0,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 75.0,
+                "ci_lo": 62.5,
+                "ci_hi": 87.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 70.0,
+                "ci_lo": 50.0,
+                "ci_hi": 90.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 80.0,
+                "ci_lo": 60.0,
+                "ci_hi": 95.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 90.0,
+                "ci_lo": 75.0,
+                "ci_hi": 100.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 70.0,
+                "ci_lo": 55.0,
+                "ci_hi": 85.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 70.0,
+                "ci_lo": 50.0,
+                "ci_hi": 90.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 80.0,
+                "ci_lo": 60.0,
+                "ci_hi": 95.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 75.0,
+                "ci_lo": 55.0,
+                "ci_hi": 90.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 44.166666666666664,
+                "ci_lo": 32.5,
+                "ci_hi": 55.833333333333336,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 25.0,
+                "ci_lo": 10.0,
+                "ci_hi": 41.666666666666664,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 41.666666666666664,
+                "ci_lo": 25.0,
+                "ci_hi": 60.0,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 43.333333333333336,
+                "ci_lo": 26.666666666666668,
+                "ci_hi": 60.0,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "ViewRange SFT Baseline",
+        "model": "OpenWAM-Alpha-Sim-RoboTwin-Full + ViewRange SFT",
+        "base_weights": "OpenWAM/OpenWAM-Alpha-Sim-RoboTwin-Full",
+        "base_weights_url": "https://huggingface.co/OpenWAM/OpenWAM-Alpha-Sim-RoboTwin-Full",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "ViewRange Multi-View SFT",
+        "submission_track": "Track A (ViewRange SFT)",
+        "file": "compact_20x5x6/viewrange_sft__openwam_alpha_robotwin_full.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 95.0,
+              "ci_lo": 89.0,
+              "ci_hi": 100.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 90.0,
+              "ci_lo": 82.0,
+              "ci_hi": 97.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 78.0,
+              "ci_lo": 69.0,
+              "ci_hi": 87.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 50.0,
+              "ci_lo": 37.0,
+              "ci_hi": 63.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 30.0,
+              "ci_lo": 19.0,
+              "ci_hi": 42.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 17.0,
+              "ci_lo": 8.0,
+              "ci_hi": 28.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 32.333333333333336,
+              "ci_lo": 22.666666666666668,
+              "ci_hi": 43.0,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 90.0,
+                "ci_lo": 80.0,
+                "ci_hi": 97.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 95.0,
+                "ci_lo": 85.0,
+                "ci_hi": 100.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 80.0,
+                "ci_lo": 60.0,
+                "ci_hi": 95.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 95.0,
+                "ci_lo": 85.0,
+                "ci_hi": 100.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 62.5,
+                "ci_lo": 45.0,
+                "ci_hi": 77.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 90.0,
+                "ci_lo": 75.0,
+                "ci_hi": 100.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 90.0,
+                "ci_lo": 75.0,
+                "ci_hi": 100.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 85.0,
+                "ci_lo": 70.0,
+                "ci_hi": 100.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 26.666666666666668,
+                "ci_lo": 17.5,
+                "ci_hi": 37.5,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 33.333333333333336,
+                "ci_lo": 18.333333333333332,
+                "ci_hi": 50.0,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 23.333333333333332,
+                "ci_lo": 10.0,
+                "ci_hi": 38.333333333333336,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 51.666666666666664,
+                "ci_lo": 38.333333333333336,
+                "ci_hi": 65.0,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "ViewRange SFT Baseline",
+        "model": "OpenWAM-Study Dual-System IDM + ViewRange SFT",
+        "base_weights": "OpenWAM/robotwin_dual_system_idm",
+        "base_weights_url": "https://huggingface.co/OpenWAM/robotwin_dual_system_idm",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "ViewRange Multi-View SFT",
+        "submission_track": "Track A (ViewRange SFT)",
+        "file": "compact_20x5x6/viewrange_sft__openwam_study_dual_system_idm.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 92.0,
+              "ci_lo": 85.0,
+              "ci_hi": 98.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 91.0,
+              "ci_lo": 84.0,
+              "ci_hi": 97.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 85.0,
+              "ci_lo": 78.0,
+              "ci_hi": 92.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 52.0,
+              "ci_lo": 40.0,
+              "ci_hi": 64.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 27.0,
+              "ci_lo": 15.975000000000023,
+              "ci_hi": 40.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 20.0,
+              "ci_lo": 9.0,
+              "ci_hi": 32.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 33.0,
+              "ci_lo": 23.666666666666668,
+              "ci_hi": 43.333333333333336,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 87.5,
+                "ci_lo": 77.5,
+                "ci_hi": 95.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 90.0,
+                "ci_lo": 75.0,
+                "ci_hi": 100.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 100.0,
+                "ci_lo": 100.0,
+                "ci_hi": 100.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 90.0,
+                "ci_lo": 75.0,
+                "ci_hi": 100.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 80.0,
+                "ci_lo": 67.5,
+                "ci_hi": 92.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 85.0,
+                "ci_lo": 70.0,
+                "ci_hi": 100.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 90.0,
+                "ci_lo": 75.0,
+                "ci_hi": 100.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 90.0,
+                "ci_lo": 75.0,
+                "ci_hi": 100.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 33.333333333333336,
+                "ci_lo": 22.5,
+                "ci_hi": 45.833333333333336,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 30.0,
+                "ci_lo": 15.0,
+                "ci_hi": 45.0,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 23.333333333333332,
+                "ci_lo": 11.666666666666666,
+                "ci_hi": 36.666666666666664,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 45.0,
+                "ci_lo": 28.333333333333332,
+                "ci_hi": 61.666666666666664,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "ViewRange SFT Baseline",
+        "model": "OpenWAM-Study Single-System Vanilla + ViewRange SFT",
+        "base_weights": "OpenWAM/robotwin_single_system_vanilla",
+        "base_weights_url": "https://huggingface.co/OpenWAM/robotwin_single_system_vanilla",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "ViewRange Multi-View SFT",
+        "submission_track": "Track A (ViewRange SFT)",
+        "file": "compact_20x5x6/viewrange_sft__openwam_study_single_system_vanilla.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 89.0,
+              "ci_lo": 80.0,
+              "ci_hi": 96.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 87.0,
+              "ci_lo": 76.0,
+              "ci_hi": 96.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 68.0,
+              "ci_lo": 53.0,
+              "ci_hi": 82.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 36.0,
+              "ci_lo": 23.0,
+              "ci_hi": 50.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 15.0,
+              "ci_lo": 6.0,
+              "ci_hi": 27.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 12.0,
+              "ci_lo": 4.0,
+              "ci_hi": 22.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 21.0,
+              "ci_lo": 12.0,
+              "ci_hi": 31.666666666666668,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 90.0,
+                "ci_lo": 77.5,
+                "ci_hi": 100.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 80.0,
+                "ci_lo": 60.0,
+                "ci_hi": 95.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 90.0,
+                "ci_lo": 75.0,
+                "ci_hi": 100.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 85.0,
+                "ci_lo": 70.0,
+                "ci_hi": 100.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 55.0,
+                "ci_lo": 37.5,
+                "ci_hi": 72.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 80.0,
+                "ci_lo": 60.0,
+                "ci_hi": 95.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 80.0,
+                "ci_lo": 60.0,
+                "ci_hi": 95.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 70.0,
+                "ci_lo": 50.0,
+                "ci_hi": 90.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 20.0,
+                "ci_lo": 10.833333333333334,
+                "ci_hi": 31.666666666666668,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 25.0,
+                "ci_lo": 13.333333333333334,
+                "ci_hi": 38.333333333333336,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 6.666666666666667,
+                "ci_lo": 0.0,
+                "ci_hi": 18.333333333333332,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 33.333333333333336,
+                "ci_lo": 20.0,
+                "ci_hi": 48.333333333333336,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "External Public WAM",
+        "model": "PICA-WAM (InternW0-Delta)",
+        "base_weights": "xdzouyd/PICA-WAM (internw0_delta/robotwin.pt)",
+        "base_weights_url": "https://huggingface.co/xdzouyd/PICA-WAM",
+        "code_url": "https://github.com/XPolicyLab/XPolicyLab/tree/main/policy/PICA_WAM",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "compact_20x5x6/external_wam__pica_wam_internw0_delta.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 90.0,
+              "ci_lo": 82.0,
+              "ci_hi": 97.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 70.0,
+              "ci_lo": 62.0,
+              "ci_hi": 78.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 71.0,
+              "ci_lo": 59.0,
+              "ci_hi": 82.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 39.0,
+              "ci_lo": 28.0,
+              "ci_hi": 51.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 27.0,
+              "ci_lo": 18.0,
+              "ci_hi": 37.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 22.0,
+              "ci_lo": 12.0,
+              "ci_hi": 34.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 29.333333333333332,
+              "ci_lo": 20.666666666666668,
+              "ci_hi": 39.0,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 70.0,
+                "ci_lo": 55.0,
+                "ci_hi": 82.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 50.0,
+                "ci_lo": 30.0,
+                "ci_hi": 70.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 85.0,
+                "ci_lo": 70.0,
+                "ci_hi": 100.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 75.0,
+                "ci_lo": 55.0,
+                "ci_hi": 90.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 65.0,
+                "ci_lo": 50.0,
+                "ci_hi": 80.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 70.0,
+                "ci_lo": 50.0,
+                "ci_hi": 90.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 85.0,
+                "ci_lo": 70.0,
+                "ci_hi": 100.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 70.0,
+                "ci_lo": 50.0,
+                "ci_hi": 90.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 18.333333333333332,
+                "ci_lo": 8.333333333333334,
+                "ci_hi": 30.0,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 15.0,
+                "ci_lo": 5.0,
+                "ci_hi": 28.333333333333332,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 66.66666666666667,
+                "ci_lo": 51.666666666666664,
+                "ci_hi": 81.66666666666667,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 28.333333333333332,
+                "ci_lo": 15.0,
+                "ci_hi": 43.333333333333336,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "External Public WAM",
+        "model": "LingBot-VA (RoboTwin)",
+        "base_weights": "robbyant/lingbot-va-posttrain-robotwin",
+        "base_weights_url": "https://huggingface.co/robbyant/lingbot-va-posttrain-robotwin",
+        "code_url": "https://github.com/Robbyant/lingbot-va",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "compact_20x5x6/external_wam__lingbot_va_robotwin.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 91.0,
+              "ci_lo": 82.0,
+              "ci_hi": 98.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 49.0,
+              "ci_lo": 38.0,
+              "ci_hi": 61.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 36.0,
+              "ci_lo": 24.0,
+              "ci_hi": 49.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 24.0,
+              "ci_lo": 16.0,
+              "ci_hi": 33.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 14.0,
+              "ci_lo": 8.0,
+              "ci_hi": 21.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 12.0,
+              "ci_lo": 4.0,
+              "ci_hi": 21.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 16.666666666666668,
+              "ci_lo": 10.333333333333334,
+              "ci_hi": 24.0,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 42.5,
+                "ci_lo": 25.0,
+                "ci_hi": 60.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 35.0,
+                "ci_lo": 15.0,
+                "ci_hi": 55.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 85.0,
+                "ci_lo": 70.0,
+                "ci_hi": 100.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 40.0,
+                "ci_lo": 20.0,
+                "ci_hi": 60.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 25.0,
+                "ci_lo": 10.0,
+                "ci_hi": 40.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 30.0,
+                "ci_lo": 10.0,
+                "ci_hi": 50.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 80.0,
+                "ci_lo": 60.0,
+                "ci_hi": 95.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 20.0,
+                "ci_lo": 5.0,
+                "ci_hi": 40.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 14.166666666666666,
+                "ci_lo": 4.166666666666667,
+                "ci_hi": 25.833333333333332,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 6.666666666666667,
+                "ci_lo": 0.0,
+                "ci_hi": 15.0,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 46.666666666666664,
+                "ci_lo": 30.0,
+                "ci_hi": 63.333333333333336,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 1.6666666666666667,
+                "ci_lo": 0.0,
+                "ci_hi": 5.0,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "External Public WAM",
+        "model": "Faster-WAM",
+        "base_weights": "hustvl/FasterWAM (robotwin/step_029355.pt)",
+        "base_weights_url": "https://huggingface.co/hustvl/FasterWAM",
+        "code_url": "https://github.com/hustvl/FasterWAM",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "compact_20x5x6/external_wam__faster_wam.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 95.0,
+              "ci_lo": 91.0,
+              "ci_hi": 98.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 48.0,
+              "ci_lo": 39.0,
+              "ci_hi": 58.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 35.0,
+              "ci_lo": 24.0,
+              "ci_hi": 47.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 21.0,
+              "ci_lo": 12.0,
+              "ci_hi": 31.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 12.0,
+              "ci_lo": 4.0,
+              "ci_hi": 22.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 9.0,
+              "ci_lo": 2.0,
+              "ci_hi": 16.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 14.0,
+              "ci_lo": 6.333333333333333,
+              "ci_hi": 22.333333333333332,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 37.5,
+                "ci_lo": 22.5,
+                "ci_hi": 52.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 40.0,
+                "ci_lo": 20.0,
+                "ci_hi": 60.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 95.0,
+                "ci_lo": 85.0,
+                "ci_hi": 100.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 30.0,
+                "ci_lo": 10.0,
+                "ci_hi": 50.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 22.5,
+                "ci_lo": 7.5,
+                "ci_hi": 40.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 30.0,
+                "ci_lo": 10.0,
+                "ci_hi": 50.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 80.0,
+                "ci_lo": 60.0,
+                "ci_hi": 95.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 20.0,
+                "ci_lo": 5.0,
+                "ci_hi": 40.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 12.5,
+                "ci_lo": 2.5,
+                "ci_hi": 24.166666666666668,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 11.666666666666666,
+                "ci_lo": 1.6666666666666667,
+                "ci_hi": 25.0,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 30.0,
+                "ci_lo": 15.0,
+                "ci_hi": 46.666666666666664,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 3.3333333333333335,
+                "ci_lo": 0.0,
+                "ci_hi": 10.0,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "External Public WAM",
+        "model": "InternW0 (RoboTwin-clean)",
+        "base_weights": "InternRobotics/InternW0-RoboTwin-clean",
+        "base_weights_url": "https://huggingface.co/InternRobotics/InternW0-RoboTwin-clean",
+        "code_url": "https://huggingface.co/collections/InternRobotics/nternw0",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "compact_20x5x6/external_wam__internw0_robotwin_clean.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 85.0,
+              "ci_lo": 72.0,
+              "ci_hi": 96.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 46.0,
+              "ci_lo": 33.0,
+              "ci_hi": 59.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 39.0,
+              "ci_lo": 26.0,
+              "ci_hi": 52.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 18.0,
+              "ci_lo": 9.0,
+              "ci_hi": 28.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 14.0,
+              "ci_lo": 7.0,
+              "ci_hi": 22.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 9.0,
+              "ci_lo": 2.0,
+              "ci_hi": 18.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 13.666666666666666,
+              "ci_lo": 7.0,
+              "ci_hi": 22.0,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 40.0,
+                "ci_lo": 22.5,
+                "ci_hi": 57.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 35.0,
+                "ci_lo": 15.0,
+                "ci_hi": 55.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 80.0,
+                "ci_lo": 60.0,
+                "ci_hi": 95.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 35.0,
+                "ci_lo": 15.0,
+                "ci_hi": 55.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 35.0,
+                "ci_lo": 20.0,
+                "ci_hi": 50.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 30.0,
+                "ci_lo": 10.0,
+                "ci_hi": 50.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 75.0,
+                "ci_lo": 55.0,
+                "ci_hi": 90.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 20.0,
+                "ci_lo": 5.0,
+                "ci_hi": 40.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 10.833333333333334,
+                "ci_lo": 1.6666666666666667,
+                "ci_hi": 22.5,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 6.666666666666667,
+                "ci_lo": 0.0,
+                "ci_hi": 18.333333333333332,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 38.333333333333336,
+                "ci_lo": 21.666666666666668,
+                "ci_hi": 56.666666666666664,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 1.6666666666666667,
+                "ci_lo": 0.0,
+                "ci_hi": 5.0,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "External Public WAM",
+        "model": "Motus (RoboTwin 2.0)",
+        "base_weights": "motus-robotics/Motus_robotwin2",
+        "base_weights_url": "https://huggingface.co/motus-robotics/Motus_robotwin2",
+        "code_url": "https://github.com/thu-ml/Motus",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "compact_20x5x6/external_wam__motus_robotwin2.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 88.0,
+              "ci_lo": 79.0,
+              "ci_hi": 95.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 39.0,
+              "ci_lo": 26.0,
+              "ci_hi": 53.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 31.0,
+              "ci_lo": 19.0,
+              "ci_hi": 44.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 19.0,
+              "ci_lo": 11.0,
+              "ci_hi": 28.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 9.0,
+              "ci_lo": 4.0,
+              "ci_hi": 15.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 12.0,
+              "ci_lo": 4.0,
+              "ci_hi": 22.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 13.333333333333334,
+              "ci_lo": 7.0,
+              "ci_hi": 20.666666666666668,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 35.0,
+                "ci_lo": 20.0,
+                "ci_hi": 52.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 25.0,
+                "ci_lo": 10.0,
+                "ci_hi": 45.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 60.0,
+                "ci_lo": 40.0,
+                "ci_hi": 80.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 40.0,
+                "ci_lo": 20.0,
+                "ci_hi": 60.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 27.5,
+                "ci_lo": 12.5,
+                "ci_hi": 45.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 30.0,
+                "ci_lo": 10.0,
+                "ci_hi": 50.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 60.0,
+                "ci_lo": 40.0,
+                "ci_hi": 80.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 10.0,
+                "ci_lo": 0.0,
+                "ci_hi": 25.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 10.0,
+                "ci_lo": 2.5,
+                "ci_hi": 20.0,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 10.0,
+                "ci_lo": 1.6666666666666667,
+                "ci_hi": 20.0,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 36.666666666666664,
+                "ci_lo": 21.666666666666668,
+                "ci_hi": 53.333333333333336,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 0.0,
+                "ci_lo": 0.0,
+                "ci_hi": 0.0,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "External Public WAM",
+        "model": "ImageWAM (FLUX.2-4B)",
+        "base_weights": "yuyangalin/ImageWAM-FLUX.2-4B-RoboTwin",
+        "base_weights_url": "https://huggingface.co/yuyangalin/ImageWAM-FLUX.2-4B-RoboTwin",
+        "code_url": "https://github.com/yuyangalin/ImageWAM",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "compact_20x5x6/external_wam__imagewam_flux2_4b_robotwin.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 94.0,
+              "ci_lo": 89.0,
+              "ci_hi": 98.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 49.0,
+              "ci_lo": 37.0,
+              "ci_hi": 61.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 30.0,
+              "ci_lo": 19.0,
+              "ci_hi": 43.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 13.0,
+              "ci_lo": 7.0,
+              "ci_hi": 20.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 8.0,
+              "ci_lo": 2.0,
+              "ci_hi": 16.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 10.0,
+              "ci_lo": 3.0,
+              "ci_hi": 18.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 10.333333333333334,
+              "ci_lo": 4.333333333333333,
+              "ci_hi": 17.333333333333332,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 40.0,
+                "ci_lo": 22.5,
+                "ci_hi": 57.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 50.0,
+                "ci_lo": 30.0,
+                "ci_hi": 70.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 85.0,
+                "ci_lo": 70.0,
+                "ci_hi": 100.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 30.0,
+                "ci_lo": 10.0,
+                "ci_hi": 50.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 15.0,
+                "ci_lo": 2.5,
+                "ci_hi": 30.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 30.0,
+                "ci_lo": 10.0,
+                "ci_hi": 50.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 80.0,
+                "ci_lo": 60.0,
+                "ci_hi": 95.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 10.0,
+                "ci_lo": 0.0,
+                "ci_hi": 25.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 10.833333333333334,
+                "ci_lo": 1.6666666666666667,
+                "ci_hi": 23.333333333333332,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 5.0,
+                "ci_lo": 0.0,
+                "ci_hi": 13.333333333333334,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 25.0,
+                "ci_lo": 10.0,
+                "ci_hi": 41.666666666666664,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 0.0,
+                "ci_lo": 0.0,
+                "ci_hi": 0.0,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "OpenWAM-Alpha",
+        "model": "OpenWAM-Alpha-Sim-RoboTwin-Full",
+        "base_weights": "OpenWAM/OpenWAM-Alpha-Sim-RoboTwin-Full",
+        "base_weights_url": "https://huggingface.co/OpenWAM/OpenWAM-Alpha-Sim-RoboTwin-Full",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "compact_20x5x6/openwam_alpha__robotwin_full.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 96.0,
+              "ci_lo": 91.0,
+              "ci_hi": 100.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 52.0,
+              "ci_lo": 40.0,
+              "ci_hi": 64.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 35.0,
+              "ci_lo": 24.0,
+              "ci_hi": 48.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 21.0,
+              "ci_lo": 12.0,
+              "ci_hi": 32.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 12.0,
+              "ci_lo": 4.0,
+              "ci_hi": 21.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 8.0,
+              "ci_lo": 2.0,
+              "ci_hi": 15.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 13.666666666666666,
+              "ci_lo": 6.666666666666667,
+              "ci_hi": 21.67499999999988,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 50.0,
+                "ci_lo": 32.5,
+                "ci_hi": 67.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 35.0,
+                "ci_lo": 15.0,
+                "ci_hi": 55.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 90.0,
+                "ci_lo": 75.0,
+                "ci_hi": 100.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 35.0,
+                "ci_lo": 15.0,
+                "ci_hi": 55.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 27.5,
+                "ci_lo": 10.0,
+                "ci_hi": 45.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 15.0,
+                "ci_lo": 0.0,
+                "ci_hi": 30.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 85.0,
+                "ci_lo": 70.0,
+                "ci_hi": 100.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 20.0,
+                "ci_lo": 5.0,
+                "ci_hi": 40.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 13.333333333333334,
+                "ci_lo": 3.3333333333333335,
+                "ci_hi": 25.833333333333332,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 8.333333333333334,
+                "ci_lo": 1.6666666666666667,
+                "ci_hi": 16.666666666666668,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 30.0,
+                "ci_lo": 18.333333333333332,
+                "ci_hi": 43.333333333333336,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 3.3333333333333335,
+                "ci_lo": 0.0,
+                "ci_hi": 8.333333333333334,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "OpenWAM-Study Architecture",
+        "model": "OpenWAM-Study Dual-System Joint Self-Attn (Video Reads Action)",
+        "base_weights": "OpenWAM/robotwin_dual_system_joint_self_attention_video_sees_action",
+        "base_weights_url": "https://huggingface.co/OpenWAM/robotwin_dual_system_joint_self_attention_video_sees_action",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "compact_20x5x6/openwam_study__dual_system_joint_self_attention_video_sees_action.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 86.0,
+              "ci_lo": 74.0,
+              "ci_hi": 95.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 51.0,
+              "ci_lo": 37.0,
+              "ci_hi": 65.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 36.0,
+              "ci_lo": 24.0,
+              "ci_hi": 50.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 25.0,
+              "ci_lo": 14.0,
+              "ci_hi": 36.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 22.0,
+              "ci_lo": 12.0,
+              "ci_hi": 33.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 19.0,
+              "ci_lo": 10.0,
+              "ci_hi": 29.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 22.0,
+              "ci_lo": 13.0,
+              "ci_hi": 31.67499999999988,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 47.5,
+                "ci_lo": 30.0,
+                "ci_hi": 67.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 35.0,
+                "ci_lo": 15.0,
+                "ci_hi": 55.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 75.0,
+                "ci_lo": 55.0,
+                "ci_hi": 90.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 50.0,
+                "ci_lo": 30.0,
+                "ci_hi": 70.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 30.0,
+                "ci_lo": 12.5,
+                "ci_hi": 47.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 30.0,
+                "ci_lo": 10.0,
+                "ci_hi": 50.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 75.0,
+                "ci_lo": 55.0,
+                "ci_hi": 90.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 15.0,
+                "ci_lo": 0.0,
+                "ci_hi": 30.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 21.666666666666668,
+                "ci_lo": 9.166666666666666,
+                "ci_hi": 35.833333333333336,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 11.666666666666666,
+                "ci_lo": 3.3333333333333335,
+                "ci_hi": 21.666666666666668,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 48.333333333333336,
+                "ci_lo": 30.0,
+                "ci_hi": 66.66666666666667,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 6.666666666666667,
+                "ci_lo": 0.0,
+                "ci_hi": 16.666666666666668,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "OpenWAM-Study Architecture",
+        "model": "OpenWAM-Study Dual-System Joint Self-Attn (Isolated)",
+        "base_weights": "OpenWAM/robotwin_dual_system_joint_self_attention_isolated",
+        "base_weights_url": "https://huggingface.co/OpenWAM/robotwin_dual_system_joint_self_attention_isolated",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "compact_20x5x6/openwam_study__dual_system_joint_self_attention_isolated.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 92.0,
+              "ci_lo": 85.0,
+              "ci_hi": 97.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 56.0,
+              "ci_lo": 42.0,
+              "ci_hi": 69.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 39.0,
+              "ci_lo": 25.0,
+              "ci_hi": 55.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 23.0,
+              "ci_lo": 14.0,
+              "ci_hi": 34.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 22.0,
+              "ci_lo": 11.0,
+              "ci_hi": 35.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 17.0,
+              "ci_lo": 7.0,
+              "ci_hi": 29.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 20.666666666666668,
+              "ci_lo": 11.0,
+              "ci_hi": 31.666666666666668,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 50.0,
+                "ci_lo": 32.5,
+                "ci_hi": 67.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 40.0,
+                "ci_lo": 20.0,
+                "ci_hi": 60.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 90.0,
+                "ci_lo": 75.0,
+                "ci_hi": 100.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 50.0,
+                "ci_lo": 30.0,
+                "ci_hi": 70.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 35.0,
+                "ci_lo": 15.0,
+                "ci_hi": 55.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 30.0,
+                "ci_lo": 10.0,
+                "ci_hi": 50.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 75.0,
+                "ci_lo": 55.0,
+                "ci_hi": 90.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 20.0,
+                "ci_lo": 5.0,
+                "ci_hi": 40.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 21.666666666666668,
+                "ci_lo": 6.666666666666667,
+                "ci_hi": 38.333333333333336,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 10.0,
+                "ci_lo": 0.0,
+                "ci_hi": 23.333333333333332,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 45.0,
+                "ci_lo": 28.333333333333332,
+                "ci_hi": 61.666666666666664,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 5.0,
+                "ci_lo": 0.0,
+                "ci_hi": 15.0,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "OpenWAM-Study Architecture",
+        "model": "OpenWAM-Study Dual-System Joint Self-Attn (Mutual)",
+        "base_weights": "OpenWAM/robotwin_dual_system_joint_self_attention_mutual",
+        "base_weights_url": "https://huggingface.co/OpenWAM/robotwin_dual_system_joint_self_attention_mutual",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "compact_20x5x6/openwam_study__dual_system_joint_self_attention_mutual.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 94.0,
+              "ci_lo": 88.0,
+              "ci_hi": 99.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 40.0,
+              "ci_lo": 29.0,
+              "ci_hi": 52.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 33.0,
+              "ci_lo": 23.0,
+              "ci_hi": 45.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 19.0,
+              "ci_lo": 11.0,
+              "ci_hi": 27.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 14.0,
+              "ci_lo": 5.0,
+              "ci_hi": 25.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 12.0,
+              "ci_lo": 3.0,
+              "ci_hi": 23.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 15.0,
+              "ci_lo": 7.333333333333333,
+              "ci_hi": 24.0,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 32.5,
+                "ci_lo": 15.0,
+                "ci_hi": 50.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 35.0,
+                "ci_lo": 15.0,
+                "ci_hi": 55.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 80.0,
+                "ci_lo": 60.0,
+                "ci_hi": 95.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 20.0,
+                "ci_lo": 5.0,
+                "ci_hi": 40.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 22.5,
+                "ci_lo": 7.5,
+                "ci_hi": 40.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 30.0,
+                "ci_lo": 10.0,
+                "ci_hi": 50.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 80.0,
+                "ci_lo": 60.0,
+                "ci_hi": 95.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 10.0,
+                "ci_lo": 0.0,
+                "ci_hi": 25.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 19.166666666666668,
+                "ci_lo": 6.666666666666667,
+                "ci_hi": 34.166666666666664,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 8.333333333333334,
+                "ci_lo": 0.0,
+                "ci_hi": 18.333333333333332,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 25.0,
+                "ci_lo": 13.333333333333334,
+                "ci_hi": 40.0,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 3.3333333333333335,
+                "ci_lo": 0.0,
+                "ci_hi": 10.0,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "OpenWAM-Study Architecture",
+        "model": "OpenWAM-Study Dual-System Joint Self-Attn",
+        "base_weights": "OpenWAM/robotwin_dual_system_joint_self_attention",
+        "base_weights_url": "https://huggingface.co/OpenWAM/robotwin_dual_system_joint_self_attention",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "compact_20x5x6/openwam_study__dual_system_joint_self_attention.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 92.0,
+              "ci_lo": 87.0,
+              "ci_hi": 97.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 51.0,
+              "ci_lo": 40.0,
+              "ci_hi": 62.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 28.0,
+              "ci_lo": 20.0,
+              "ci_hi": 37.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 24.0,
+              "ci_lo": 13.0,
+              "ci_hi": 36.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 11.0,
+              "ci_lo": 4.0,
+              "ci_hi": 20.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 9.0,
+              "ci_lo": 1.0,
+              "ci_hi": 19.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 14.666666666666666,
+              "ci_lo": 6.333333333333333,
+              "ci_hi": 25.0,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 42.5,
+                "ci_lo": 27.5,
+                "ci_hi": 57.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 45.0,
+                "ci_lo": 25.0,
+                "ci_hi": 65.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 90.0,
+                "ci_lo": 75.0,
+                "ci_hi": 100.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 35.0,
+                "ci_lo": 15.0,
+                "ci_hi": 55.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 17.5,
+                "ci_lo": 7.5,
+                "ci_hi": 27.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 15.0,
+                "ci_lo": 0.0,
+                "ci_hi": 30.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 80.0,
+                "ci_lo": 60.0,
+                "ci_hi": 95.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 10.0,
+                "ci_lo": 0.0,
+                "ci_hi": 25.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 15.0,
+                "ci_lo": 3.3333333333333335,
+                "ci_hi": 29.166666666666668,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 10.0,
+                "ci_lo": 1.6666666666666667,
+                "ci_hi": 20.0,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 30.0,
+                "ci_lo": 16.666666666666668,
+                "ci_hi": 45.0,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 3.3333333333333335,
+                "ci_lo": 0.0,
+                "ci_hi": 10.0,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "OpenWAM-Study Architecture",
+        "model": "OpenWAM-Study Tri-System Joint Self-Attn",
+        "base_weights": "OpenWAM/robotwin_tri_system_joint_self_attention",
+        "base_weights_url": "https://huggingface.co/OpenWAM/robotwin_tri_system_joint_self_attention",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "compact_20x5x6/openwam_study__tri_system_joint_self_attention.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 92.0,
+              "ci_lo": 86.0,
+              "ci_hi": 97.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 48.0,
+              "ci_lo": 34.0,
+              "ci_hi": 61.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 36.0,
+              "ci_lo": 26.0,
+              "ci_hi": 47.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 19.0,
+              "ci_lo": 9.0,
+              "ci_hi": 31.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 12.0,
+              "ci_lo": 2.0,
+              "ci_hi": 24.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 13.0,
+              "ci_lo": 4.0,
+              "ci_hi": 24.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 14.666666666666666,
+              "ci_lo": 5.666666666666667,
+              "ci_hi": 25.333333333333332,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 40.0,
+                "ci_lo": 22.5,
+                "ci_hi": 57.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 50.0,
+                "ci_lo": 30.0,
+                "ci_hi": 70.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 75.0,
+                "ci_lo": 55.0,
+                "ci_hi": 95.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 35.0,
+                "ci_lo": 15.0,
+                "ci_hi": 55.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 30.0,
+                "ci_lo": 15.0,
+                "ci_hi": 47.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 30.0,
+                "ci_lo": 10.0,
+                "ci_hi": 50.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 80.0,
+                "ci_lo": 60.0,
+                "ci_hi": 95.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 10.0,
+                "ci_lo": 0.0,
+                "ci_hi": 25.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 18.333333333333332,
+                "ci_lo": 6.666666666666667,
+                "ci_hi": 32.5,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 10.0,
+                "ci_lo": 0.0,
+                "ci_hi": 21.666666666666668,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 21.666666666666668,
+                "ci_lo": 10.0,
+                "ci_hi": 35.0,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 5.0,
+                "ci_lo": 0.0,
+                "ci_hi": 13.333333333333334,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "OpenWAM-Study Architecture",
+        "model": "OpenWAM-Study Dual-System IDM",
+        "base_weights": "OpenWAM/robotwin_dual_system_idm",
+        "base_weights_url": "https://huggingface.co/OpenWAM/robotwin_dual_system_idm",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "compact_20x5x6/openwam_study__dual_system_idm.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 86.0,
+              "ci_lo": 73.0,
+              "ci_hi": 96.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 36.0,
+              "ci_lo": 23.0,
+              "ci_hi": 49.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 21.0,
+              "ci_lo": 12.0,
+              "ci_hi": 32.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 12.0,
+              "ci_lo": 6.0,
+              "ci_hi": 19.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 8.0,
+              "ci_lo": 2.0,
+              "ci_hi": 15.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 7.0,
+              "ci_lo": 2.0,
+              "ci_hi": 13.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 9.0,
+              "ci_lo": 4.0,
+              "ci_hi": 15.0,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 32.5,
+                "ci_lo": 17.5,
+                "ci_hi": 50.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 35.0,
+                "ci_lo": 15.0,
+                "ci_hi": 55.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 55.0,
+                "ci_lo": 35.0,
+                "ci_hi": 75.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 25.0,
+                "ci_lo": 10.0,
+                "ci_hi": 45.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 15.0,
+                "ci_lo": 2.5,
+                "ci_hi": 30.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 15.0,
+                "ci_lo": 0.0,
+                "ci_hi": 30.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 50.0,
+                "ci_lo": 30.0,
+                "ci_hi": 70.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 10.0,
+                "ci_lo": 0.0,
+                "ci_hi": 25.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 5.833333333333333,
+                "ci_lo": 0.0,
+                "ci_hi": 15.0,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 8.333333333333334,
+                "ci_lo": 0.0,
+                "ci_hi": 18.333333333333332,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 20.0,
+                "ci_lo": 8.333333333333334,
+                "ci_hi": 33.333333333333336,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 5.0,
+                "ci_lo": 0.0,
+                "ci_hi": 13.333333333333334,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "OpenWAM-Study Architecture",
+        "model": "OpenWAM-Study Single-System MoE",
+        "base_weights": "OpenWAM/robotwin_single_system_moe",
+        "base_weights_url": "https://huggingface.co/OpenWAM/robotwin_single_system_moe",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "compact_20x5x6/openwam_study__single_system_moe.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 88.0,
+              "ci_lo": 76.0,
+              "ci_hi": 97.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 33.0,
+              "ci_lo": 22.0,
+              "ci_hi": 44.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 23.0,
+              "ci_lo": 13.0,
+              "ci_hi": 33.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 10.0,
+              "ci_lo": 3.0,
+              "ci_hi": 18.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 6.0,
+              "ci_lo": 2.0,
+              "ci_hi": 11.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 10.0,
+              "ci_lo": 3.0,
+              "ci_hi": 18.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 8.666666666666666,
+              "ci_lo": 3.0,
+              "ci_hi": 15.333333333333334,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 27.5,
+                "ci_lo": 12.5,
+                "ci_hi": 45.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 35.0,
+                "ci_lo": 15.0,
+                "ci_hi": 55.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 70.0,
+                "ci_lo": 50.0,
+                "ci_hi": 90.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 5.0,
+                "ci_lo": 0.0,
+                "ci_hi": 15.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 20.0,
+                "ci_lo": 5.0,
+                "ci_hi": 37.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 25.0,
+                "ci_lo": 10.0,
+                "ci_hi": 45.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 50.0,
+                "ci_lo": 30.0,
+                "ci_hi": 70.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 0.0,
+                "ci_lo": 0.0,
+                "ci_hi": 0.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 12.5,
+                "ci_lo": 2.5,
+                "ci_hi": 25.0,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 5.0,
+                "ci_lo": 0.0,
+                "ci_hi": 13.333333333333334,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 10.0,
+                "ci_lo": 0.0,
+                "ci_hi": 23.333333333333332,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 3.3333333333333335,
+                "ci_lo": 0.0,
+                "ci_hi": 8.333333333333334,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "OpenWAM-Study Architecture",
+        "model": "OpenWAM-Study Dual-System Joint Cross-Attn",
+        "base_weights": "OpenWAM/robotwin_dual_system_joint_cross_attention",
+        "base_weights_url": "https://huggingface.co/OpenWAM/robotwin_dual_system_joint_cross_attention",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "compact_20x5x6/openwam_study__dual_system_joint_cross_attention.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 91.0,
+              "ci_lo": 80.0,
+              "ci_hi": 100.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 34.0,
+              "ci_lo": 22.0,
+              "ci_hi": 47.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 19.0,
+              "ci_lo": 10.0,
+              "ci_hi": 29.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 6.0,
+              "ci_lo": 1.0,
+              "ci_hi": 12.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 10.0,
+              "ci_lo": 3.0,
+              "ci_hi": 18.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 8.0,
+              "ci_lo": 1.0,
+              "ci_hi": 17.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 8.0,
+              "ci_lo": 2.0,
+              "ci_hi": 15.666666666666666,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 30.0,
+                "ci_lo": 12.5,
+                "ci_hi": 47.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 30.0,
+                "ci_lo": 10.0,
+                "ci_hi": 50.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 65.0,
+                "ci_lo": 45.0,
+                "ci_hi": 85.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 15.0,
+                "ci_lo": 0.0,
+                "ci_hi": 30.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 17.5,
+                "ci_lo": 5.0,
+                "ci_hi": 32.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 10.0,
+                "ci_lo": 0.0,
+                "ci_hi": 25.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 45.0,
+                "ci_lo": 25.0,
+                "ci_hi": 65.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 5.0,
+                "ci_lo": 0.0,
+                "ci_hi": 15.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 11.666666666666666,
+                "ci_lo": 1.6666666666666667,
+                "ci_hi": 24.166666666666668,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 3.3333333333333335,
+                "ci_lo": 0.0,
+                "ci_hi": 8.333333333333334,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 11.666666666666666,
+                "ci_lo": 0.0,
+                "ci_hi": 26.666666666666668,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 1.6666666666666667,
+                "ci_lo": 0.0,
+                "ci_hi": 5.0,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "OpenWAM-Study Architecture",
+        "model": "OpenWAM-Study Single-System Vanilla",
+        "base_weights": "OpenWAM/robotwin_single_system_vanilla",
+        "base_weights_url": "https://huggingface.co/OpenWAM/robotwin_single_system_vanilla",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "compact_20x5x6/openwam_study__single_system_vanilla.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 83.0,
+              "ci_lo": 73.0,
+              "ci_hi": 92.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 27.0,
+              "ci_lo": 17.0,
+              "ci_hi": 38.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 23.0,
+              "ci_lo": 13.0,
+              "ci_hi": 34.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 5.0,
+              "ci_lo": 1.0,
+              "ci_hi": 9.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 7.0,
+              "ci_lo": 1.0,
+              "ci_hi": 15.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 9.0,
+              "ci_lo": 2.0,
+              "ci_hi": 18.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 7.0,
+              "ci_lo": 2.0,
+              "ci_hi": 13.333333333333334,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 30.0,
+                "ci_lo": 15.0,
+                "ci_hi": 45.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 25.0,
+                "ci_lo": 5.0,
+                "ci_hi": 45.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 45.0,
+                "ci_lo": 25.0,
+                "ci_hi": 65.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 5.0,
+                "ci_lo": 0.0,
+                "ci_hi": 15.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 20.0,
+                "ci_lo": 7.5,
+                "ci_hi": 35.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 15.0,
+                "ci_lo": 0.0,
+                "ci_hi": 30.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 55.0,
+                "ci_lo": 35.0,
+                "ci_hi": 75.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 5.0,
+                "ci_lo": 0.0,
+                "ci_hi": 15.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 11.666666666666666,
+                "ci_lo": 3.3333333333333335,
+                "ci_hi": 22.5,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 3.3333333333333335,
+                "ci_lo": 0.0,
+                "ci_hi": 10.0,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 8.333333333333334,
+                "ci_lo": 1.6666666666666667,
+                "ci_hi": 16.666666666666668,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 0.0,
+                "ci_lo": 0.0,
+                "ci_hi": 0.0,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "OpenWAM-Study Visual Encoder",
+        "model": "OpenWAM-Study DINOv3 (From Scratch)",
+        "base_weights": "OpenWAM/robotwin_dual_system_joint_self_attention_dinov3",
+        "base_weights_url": "https://huggingface.co/OpenWAM/robotwin_dual_system_joint_self_attention_dinov3",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "compact_20x5x6/openwam_study__encoder_dinov3.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 83.0,
+              "ci_lo": 71.0,
+              "ci_hi": 93.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 47.0,
+              "ci_lo": 34.0,
+              "ci_hi": 60.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 35.0,
+              "ci_lo": 24.0,
+              "ci_hi": 47.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 22.0,
+              "ci_lo": 13.0,
+              "ci_hi": 32.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 23.0,
+              "ci_lo": 11.0,
+              "ci_hi": 36.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 17.0,
+              "ci_lo": 8.0,
+              "ci_hi": 27.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 20.666666666666668,
+              "ci_lo": 11.666666666666666,
+              "ci_hi": 30.666666666666668,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 42.5,
+                "ci_lo": 25.0,
+                "ci_hi": 60.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 45.0,
+                "ci_lo": 25.0,
+                "ci_hi": 65.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 70.0,
+                "ci_lo": 50.0,
+                "ci_hi": 90.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 35.0,
+                "ci_lo": 15.0,
+                "ci_hi": 55.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 35.0,
+                "ci_lo": 20.0,
+                "ci_hi": 52.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 25.0,
+                "ci_lo": 5.0,
+                "ci_hi": 45.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 65.0,
+                "ci_lo": 45.0,
+                "ci_hi": 85.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 15.0,
+                "ci_lo": 0.0,
+                "ci_hi": 30.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 23.333333333333332,
+                "ci_lo": 10.833333333333334,
+                "ci_hi": 36.666666666666664,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 10.0,
+                "ci_lo": 0.0,
+                "ci_hi": 20.0,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 43.333333333333336,
+                "ci_lo": 26.666666666666668,
+                "ci_hi": 60.0,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 3.3333333333333335,
+                "ci_lo": 0.0,
+                "ci_hi": 8.333333333333334,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "OpenWAM-Study Visual Encoder",
+        "model": "OpenWAM-Study Wan2.2 VAE (From Scratch)",
+        "base_weights": "OpenWAM/robotwin_dual_system_joint_self_attention_wan22_vae",
+        "base_weights_url": "https://huggingface.co/OpenWAM/robotwin_dual_system_joint_self_attention_wan22_vae",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "compact_20x5x6/openwam_study__encoder_wan22_vae.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 92.0,
+              "ci_lo": 86.0,
+              "ci_hi": 97.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 40.0,
+              "ci_lo": 29.0,
+              "ci_hi": 51.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 27.0,
+              "ci_lo": 19.0,
+              "ci_hi": 35.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 22.0,
+              "ci_lo": 15.0,
+              "ci_hi": 30.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 13.0,
+              "ci_lo": 4.0,
+              "ci_hi": 24.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 12.0,
+              "ci_lo": 5.0,
+              "ci_hi": 20.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 15.666666666666666,
+              "ci_lo": 9.333333333333334,
+              "ci_hi": 24.0,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 37.5,
+                "ci_lo": 20.0,
+                "ci_hi": 55.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 25.0,
+                "ci_lo": 5.0,
+                "ci_hi": 45.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 85.0,
+                "ci_lo": 70.0,
+                "ci_hi": 100.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 15.0,
+                "ci_lo": 0.0,
+                "ci_hi": 30.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 22.5,
+                "ci_lo": 10.0,
+                "ci_hi": 37.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 15.0,
+                "ci_lo": 0.0,
+                "ci_hi": 30.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 75.0,
+                "ci_lo": 55.0,
+                "ci_hi": 95.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 0.0,
+                "ci_lo": 0.0,
+                "ci_hi": 0.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 12.5,
+                "ci_lo": 4.166666666666667,
+                "ci_hi": 22.5,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 8.333333333333334,
+                "ci_lo": 0.0,
+                "ci_hi": 20.0,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 43.333333333333336,
+                "ci_lo": 30.0,
+                "ci_hi": 56.666666666666664,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 1.6666666666666667,
+                "ci_lo": 0.0,
+                "ci_hi": 5.0,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "OpenWAM-Study Visual Encoder",
+        "model": "OpenWAM-Study FLUX.2 VAE (From Scratch)",
+        "base_weights": "OpenWAM/robotwin_dual_system_joint_self_attention_flux2",
+        "base_weights_url": "https://huggingface.co/OpenWAM/robotwin_dual_system_joint_self_attention_flux2",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "compact_20x5x6/openwam_study__encoder_flux2_vae.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 87.0,
+              "ci_lo": 78.0,
+              "ci_hi": 94.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 39.0,
+              "ci_lo": 28.0,
+              "ci_hi": 51.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 26.0,
+              "ci_lo": 18.0,
+              "ci_hi": 35.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 21.0,
+              "ci_lo": 12.0,
+              "ci_hi": 31.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 10.0,
+              "ci_lo": 2.0,
+              "ci_hi": 21.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 10.0,
+              "ci_lo": 3.0,
+              "ci_hi": 19.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 13.666666666666666,
+              "ci_lo": 6.333333333333333,
+              "ci_hi": 22.666666666666668,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 37.5,
+                "ci_lo": 20.0,
+                "ci_hi": 55.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 30.0,
+                "ci_lo": 10.0,
+                "ci_hi": 50.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 75.0,
+                "ci_lo": 55.0,
+                "ci_hi": 95.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 15.0,
+                "ci_lo": 0.0,
+                "ci_hi": 30.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 20.0,
+                "ci_lo": 7.5,
+                "ci_hi": 35.0,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 10.0,
+                "ci_lo": 0.0,
+                "ci_hi": 25.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 75.0,
+                "ci_lo": 55.0,
+                "ci_hi": 90.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 5.0,
+                "ci_lo": 0.0,
+                "ci_hi": 15.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 11.666666666666666,
+                "ci_lo": 2.5,
+                "ci_hi": 22.5,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 6.666666666666667,
+                "ci_lo": 0.0,
+                "ci_hi": 16.666666666666668,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 30.0,
+                "ci_lo": 15.0,
+                "ci_hi": 46.666666666666664,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 8.333333333333334,
+                "ci_lo": 1.6666666666666667,
+                "ci_hi": 15.0,
+                "n": 60
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "OpenWAM-Study Visual Encoder",
+        "model": "OpenWAM-Study V-JEPA 2.1 (From Scratch)",
+        "base_weights": "OpenWAM/robotwin_dual_system_joint_self_attention_vjepa21",
+        "base_weights_url": "https://huggingface.co/OpenWAM/robotwin_dual_system_joint_self_attention_vjepa21",
+        "code_url": "https://github.com/OpenWAM-Official/OpenWAM",
+        "training_regime": "Official Checkpoint (Zero-Shot)",
+        "submission_track": "Track B (Off-the-Shelf / Unrestricted)",
+        "file": "compact_20x5x6/openwam_study__encoder_vjepa21.jsonl",
+        "viewrange": {
+          "mode": "viewrange",
+          "n_tasks": 20,
+          "n_episodes": 600,
+          "n_bootstrap": 10000,
+          "seed": 0,
+          "groups": {
+            "normal": {
+              "rate": 34.0,
+              "ci_lo": 20.0,
+              "ci_hi": 49.0,
+              "n": 100
+            },
+            "training_range": {
+              "rate": 26.0,
+              "ci_lo": 15.0,
+              "ci_hi": 38.0,
+              "n": 100
+            },
+            "held_out": {
+              "rate": 21.0,
+              "ci_lo": 11.0,
+              "ci_hi": 33.0,
+              "n": 100
+            },
+            "near": {
+              "rate": 17.0,
+              "ci_lo": 7.0,
+              "ci_hi": 29.0,
+              "n": 100
+            },
+            "middle": {
+              "rate": 8.0,
+              "ci_lo": 3.0,
+              "ci_hi": 14.0,
+              "n": 100
+            },
+            "far": {
+              "rate": 7.0,
+              "ci_lo": 2.0,
+              "ci_hi": 14.0,
+              "n": 100
+            },
+            "new_cameras": {
+              "rate": 10.666666666666666,
+              "ci_lo": 4.333333333333333,
+              "ci_hi": 18.666666666666668,
+              "n": 300
+            }
+          },
+          "axes": {
+            "training_range": {
+              "distance": {
+                "rate": 25.0,
+                "ci_lo": 12.5,
+                "ci_hi": 37.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 35.0,
+                "ci_lo": 15.0,
+                "ci_hi": 55.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 25.0,
+                "ci_lo": 10.0,
+                "ci_hi": 45.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 20.0,
+                "ci_lo": 5.0,
+                "ci_hi": 40.0,
+                "n": 20
+              }
+            },
+            "held_out": {
+              "distance": {
+                "rate": 25.0,
+                "ci_lo": 12.5,
+                "ci_hi": 37.5,
+                "n": 40
+              },
+              "azimuth": {
+                "rate": 20.0,
+                "ci_lo": 5.0,
+                "ci_hi": 40.0,
+                "n": 20
+              },
+              "elevation": {
+                "rate": 25.0,
+                "ci_lo": 5.0,
+                "ci_hi": 45.0,
+                "n": 20
+              },
+              "rotation": {
+                "rate": 10.0,
+                "ci_lo": 0.0,
+                "ci_hi": 25.0,
+                "n": 20
+              }
+            },
+            "new_cameras": {
+              "distance": {
+                "rate": 10.833333333333334,
+                "ci_lo": 3.3333333333333335,
+                "ci_hi": 19.166666666666668,
+                "n": 120
+              },
+              "azimuth": {
+                "rate": 10.0,
+                "ci_lo": 0.0,
+                "ci_hi": 23.333333333333332,
+                "n": 60
+              },
+              "elevation": {
+                "rate": 18.333333333333332,
+                "ci_lo": 5.0,
+                "ci_hi": 35.0,
+                "n": 60
+              },
+              "rotation": {
+                "rate": 3.3333333333333335,
+                "ci_lo": 0.0,
+                "ci_hi": 8.333333333333334,
+                "n": 60
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

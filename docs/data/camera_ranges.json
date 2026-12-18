@@ -1,0 +1,223 @@
+{
+  "benchmark": "robotwin2_viewrange",
+  "embodiment": "aloha-agilex",
+  "camera_seed": 2027,
+  "hide_camera_mount": true,
+  "camera_mount_links": [
+    "camera_base_link",
+    "camera_link1",
+    "camera_link2"
+  ],
+  "nominal_head_camera": {
+    "name": "head_camera",
+    "type": "D435",
+    "width": 320,
+    "height": 240,
+    "fovy_deg": 37.0,
+    "near": 0.1,
+    "far": 100.0,
+    "position": [
+      -0.032,
+      -0.45,
+      1.35
+    ],
+    "forward": [
+      0.0,
+      0.6,
+      -0.8
+    ],
+    "left": [
+      -1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "table_surface_z": 0.74,
+  "task_table_z_bias": {
+    "place_dual_shoes": -0.1
+  },
+  "min_safe_camera_z": 0.85,
+  "official_robotwin_plus_camera_viewpoints": {
+    "hide_camera_mount": false,
+    "random_head_camera_dis": 0.0,
+    "legacy_pivot_z": 0.37,
+    "distance": {
+      "enabled": true,
+      "prob": 1.0,
+      "range": [
+        0.85,
+        1.0
+      ]
+    },
+    "orbit": {
+      "enabled": false,
+      "prob": 1.0,
+      "azimuth_cone_deg": [
+        0.0,
+        10.0
+      ],
+      "elevation_cone_deg": [
+        0.0,
+        10.0
+      ],
+      "distance_variation": 0.1
+    },
+    "rotation": {
+      "enabled": true,
+      "prob": 1.0,
+      "range_deg": [
+        0.0,
+        5.0
+      ],
+      "frame": "world"
+    }
+  },
+  "axes": {
+    "distance": {
+      "nominal": 1.0,
+      "nominal_deadband": 0.01,
+      "training_range": [
+        0.85,
+        1.55
+      ],
+      "held_out": [
+        1.23,
+        1.32
+      ],
+      "bands": {
+        "near": [
+          1.55,
+          1.7
+        ],
+        "middle": [
+          1.7,
+          1.85
+        ],
+        "far": [
+          1.85,
+          2.0
+        ]
+      }
+    },
+    "azimuth": {
+      "signed": true,
+      "training_range_abs_deg": [
+        1.0,
+        45.0
+      ],
+      "held_out_abs_deg": [
+        16.0,
+        24.0
+      ],
+      "bands_abs_deg": {
+        "near": [
+          45.0,
+          55.0
+        ],
+        "middle": [
+          55.0,
+          65.0
+        ],
+        "far": [
+          65.0,
+          75.0
+        ]
+      }
+    },
+    "elevation": {
+      "positive_only": true,
+      "training_range_deg": [
+        1.0,
+        8.0
+      ],
+      "held_out_deg": [
+        5.0,
+        6.0
+      ],
+      "bands_deg": {
+        "near": [
+          8.0,
+          15.0
+        ],
+        "middle": [
+          15.0,
+          22.0
+        ],
+        "far": [
+          22.0,
+          30.0
+        ]
+      }
+    },
+    "rotation": {
+      "signed": true,
+      "independent_axes": [
+        "yaw",
+        "pitch",
+        "roll"
+      ],
+      "training_range_abs_deg": [
+        1.0,
+        7.0
+      ],
+      "held_out_abs_deg": [
+        4.0,
+        6.0
+      ],
+      "bands_abs_deg": {
+        "near": [
+          7.0,
+          8.0
+        ],
+        "middle": [
+          8.0,
+          9.0
+        ],
+        "far": [
+          9.0,
+          10.0
+        ]
+      }
+    }
+  },
+  "training_sampling": {
+    "perturbed_views_per_episode": 2,
+    "axis_cycle": [
+      "distance",
+      "azimuth",
+      "elevation",
+      "rotation"
+    ],
+    "axis_probs": {
+      "distance": 0.25,
+      "azimuth": 0.25,
+      "elevation": 0.25,
+      "rotation": 0.25
+    }
+  },
+  "pixel_gate": {
+    "num_tasks": 10,
+    "episodes_per_task": 2,
+    "default_tasks": [
+      "adjust_bottle",
+      "beat_block_hammer",
+      "blocks_ranking_rgb",
+      "click_alarmclock",
+      "grab_roller",
+      "handover_block",
+      "open_laptop",
+      "place_empty_cup",
+      "stack_blocks_three",
+      "turn_switch"
+    ],
+    "max_qpos_err": 1e-05,
+    "max_endpose_err": 1e-05,
+    "max_rgb_mae_255": 1.5,
+    "max_wrist_rgb_mae_255": 1.5,
+    "min_ssim": 0.98,
+    "chromatic_rb_threshold": 20.0,
+    "min_chromatic_bgr_swap_mae_255": 10.0,
+    "min_bgr_swap_ratio": 2.5,
+    "max_side_effect_diff": 0.0
+  }
+}
